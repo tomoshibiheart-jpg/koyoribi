@@ -492,22 +492,52 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 }
 
 /* ============ 大切にしたい価値観 ============ */
-.values-grid{
-  max-width:900px; margin:0 auto;
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,320px), 1fr));
-  gap:clamp(1rem, 2.6vw, 1.6rem);
+.creed{
+  list-style:none;
+  max-width:760px; margin:0 auto;
+  position:relative;
 }
-.value{
-  background:rgba(235,220,168,.2);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:clamp(1.7rem, 3.6vw, 2.2rem);
-  transition:transform .5s cubic-bezier(.25,.8,.3,1), box-shadow .5s;
+/* 01から05へ続く一本の糸 */
+.creed::before{
+  content:""; position:absolute;
+  left:1.8rem; top:1.2rem; bottom:1.2rem; width:1px;
+  background:linear-gradient(rgba(216,194,135,.15), var(--kin-pale) 12%, var(--kin-pale) 88%, rgba(216,194,135,.15));
 }
-.value:hover{ transform:translateY(-5px); box-shadow:0 20px 40px -24px rgba(143,116,48,.45); }
-.value .no{ font-family:var(--latin); font-size:.72rem; letter-spacing:.26em; color:var(--kin); display:block; margin-bottom:.7rem; }
-.value h3{ font-size:1.05rem; letter-spacing:.1em; line-height:1.9; color:var(--kin-deep); }
-.value p{ margin-top:1rem; font-size:.86rem; line-height:2.2; color:var(--sumi-soft); }
+.creed-item{
+  display:grid; grid-template-columns:3.6rem 1fr;
+  gap:clamp(1.1rem, 3vw, 2rem);
+  padding:clamp(1.5rem, 3.6vw, 2.1rem) 0;
+  position:relative;
+}
+.creed-no{
+  font-family:var(--latin); font-weight:500;
+  font-size:clamp(1.45rem, 4vw, 1.85rem);
+  line-height:1.15; color:var(--kin);
+  letter-spacing:.04em;
+  width:fit-content; margin:0 auto;
+  padding:.3rem .42rem;
+  background:var(--washi);
+  position:relative; z-index:1;
+}
+.creed-body h3{
+  font-size:clamp(1.04rem, 2.6vw, 1.2rem);
+  letter-spacing:.1em; line-height:1.9;
+  color:var(--kin-deep);
+  padding-top:.1rem;
+}
+.creed-body p .nb{ display:inline-block; }
+.creed-body p{
+  margin-top:.85rem;
+  font-size:.88rem; line-height:2.25; color:var(--sumi-soft);
+}
+
+@media (max-width:700px){
+  .creed::before{ left:1.35rem; }
+  .creed-item{ grid-template-columns:2.7rem 1fr; gap:.85rem; padding:1.3rem 0; }
+  .creed-no{ font-size:1.28rem; padding:.26rem .34rem; }
+  .creed-body h3{ font-size:.98rem; letter-spacing:.05em; line-height:1.85; }
+  .creed-body p{ font-size:.85rem; letter-spacing:.015em; line-height:2.15; margin-top:.65rem; }
+}
 
 /* ============ こんな想いを ============ */
 .feel{ background:var(--washi-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -1117,35 +1147,44 @@ section[id], div[id]{ scroll-margin-top:92px; }
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Our Values</span>
-      <h2>大切にしたい価値観</h2>
-      <p class="lead">運営だけのものではなく、<br class="sp-br">こよりびに関わるみんなと分かち合いたい価値観です。</p>
+      <h2>こよりびが大切にしたい<br class="sp-br">4つの価値観</h2>
+      <p class="lead">こよりびは、運営メンバーだけでなく、ここに集うすべての人と共に育てていく場所です。<br>私たちが一緒に過ごす中で、大切にしたい4つの価値観を掲げています。</p>
       <div class="rule-s" aria-hidden="true"></div>
     </div>
 
-    <div class="values-grid">
-      <div class="value reveal">
-        <span class="no">01</span>
-        <h3>順位を付けず<br class="sp-br">ありのままを認め合おう</h3>
-        <p>個性って順位があるものじゃない。<br>自分らしさを肯定し認め合おう。</p>
-      </div>
-      <div class="value reveal">
-        <span class="no">02</span>
-        <h3>変わることを強制せず<br class="sp-br">変化を愉しもう</h3>
-        <p>人にはそれぞれ変わるタイミングがある。<br>行動の意味が変わることも大きな変化。</p>
-      </div>
-      <div class="value reveal">
-        <span class="no">03</span>
-        <h3>自分の心の声に<br class="sp-br">従ってみよう</h3>
-        <p>社会の基準に沿って生きるのも人間。<br>でも少し心の声を聞いてみよう。</p>
-      </div>
-      <div class="value reveal">
-        <span class="no">04</span>
-        <h3>受け取った灯りを<br class="sp-br">継灯しよう</h3>
-        <p>人は支えの中で生きている。<br>受け取った思いやりを循環させよう。</p>
-      </div>
-    </div>
+    <ol class="creed">
+      <li class="creed-item reveal">
+        <span class="creed-no">01</span>
+        <div class="creed-body">
+          <h3>人を知り、<br class="sp-br">ありのままを認め合おう。</h3>
+          <p><span class="nb">まずは人を知ろうとしよう。</span><span class="nb">そして自分らしさを肯定し認め合おう。</span></p>
+        </div>
+      </li>
+      <li class="creed-item reveal">
+        <span class="creed-no">02</span>
+        <div class="creed-body">
+          <h3>変わることを強制せず、<br class="sp-br">変化を愉しもう。</h3>
+          <p><span class="nb">人にはそれぞれ</span><span class="nb">変わるタイミングがある。</span><span class="nb">行動の意味が変わることも</span><span class="nb">大きな変化。</span></p>
+        </div>
+      </li>
+      <li class="creed-item reveal">
+        <span class="creed-no">03</span>
+        <div class="creed-body">
+          <h3>まっすぐな想いを応援しよう。</h3>
+          <p><span class="nb">一生懸命な人が冷やかされず</span><span class="nb">応援される環境を創ろう。</span></p>
+        </div>
+      </li>
+      <li class="creed-item reveal">
+        <span class="creed-no">04</span>
+        <div class="creed-body">
+          <h3>受け取った灯りを継灯しよう。</h3>
+          <p><span class="nb">人は支えの中で生きている。</span><span class="nb">受け取った思いやりを</span><span class="nb">循環させよう。</span></p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
+
 <!-- ============ 10. こんな想いを持ったことはありませんか？ ============ -->
 <section class="feel" id="feel">
   <div class="wrap">
