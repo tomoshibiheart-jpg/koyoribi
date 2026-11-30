@@ -226,6 +226,17 @@ html.no-op .scroll-cue{ opacity:1; animation:none; }
   font-size:1.06em; letter-spacing:.14em; text-indent:.14em;
   color:var(--kin-deep);
 }
+.sec-brand .mag-name{
+  font-size:.8em; color:var(--sumi-soft);
+  letter-spacing:.02em;
+}
+.sec-brand .mag-name .en{
+  font-size:1em; color:var(--sumi-soft);
+  letter-spacing:.08em; text-indent:.08em;
+}
+@media (max-width:700px){
+  .sec-brand .mag-name{ font-size:.74em; }
+}
 .sec-head .rule-s{
   width:2.4em; height:1px; margin:1.3rem auto 0;
   background:linear-gradient(90deg, transparent, var(--kin), transparent);
@@ -1381,7 +1392,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
 <section id="magazine">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-brand">こよりび<span class="en">MAGAZINE</span></h2>
+      <h2 class="sec-brand">こよりび<span class="en">MAGAZINE</span><span class="mag-name">「<span class="en">my BE</span>」</span></h2>
       <p class="lead">一人ひとりの生き方に、耳を傾ける。</p>
       <div class="rule-s" aria-hidden="true"></div>
     </div>
