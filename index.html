@@ -570,6 +570,208 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 }
 .feel-close strong{ display:block; margin-top:1rem; color:var(--sumi); font-weight:600; font-size:1.04rem; letter-spacing:.06em; }
 
+/* ============ メンバー紹介 ============ */
+.mb-stage{
+  --mb-w: clamp(250px, 76vw, 320px);
+  max-width:min(100%, 660px);
+  margin:0 auto;
+}
+.mb-rail{
+  display:flex; align-items:stretch;
+  gap:clamp(.9rem, 3vw, 1.5rem);
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; -ms-overflow-style:none;
+  padding:clamp(1.4rem,4vw,2rem) calc(50% - var(--mb-w)/2) clamp(3.2rem,7vw,4.2rem);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.mb-rail::-webkit-scrollbar{ display:none; }
+.mb-rail:focus-visible{ outline:1px solid var(--kin); outline-offset:6px; border-radius:24px; }
+
+.mb-slide{
+  flex:0 0 var(--mb-w); width:var(--mb-w);
+  scroll-snap-align:center;
+  border-radius:20px;
+  background:#FDFBF7;
+  border:1px solid var(--line);
+  box-shadow:0 24px 44px -30px rgba(51,48,42,.55), 0 3px 10px -5px rgba(51,48,42,.10);
+  transform:scale(.9); opacity:.48;
+  transition:transform .55s var(--ease), opacity .55s var(--ease), box-shadow .55s var(--ease);
+}
+.mb-slide.is-active{
+  transform:none; opacity:1;
+  box-shadow:0 34px 60px -28px rgba(51,48,42,.6), 0 5px 16px -8px rgba(51,48,42,.14);
+}
+
+/* 表紙 */
+.mb-cover{
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(158deg, var(--washi-deep), #F6EFDE);
+  padding:clamp(2.4rem,6vw,3rem) clamp(1.4rem,4vw,1.9rem);
+  text-align:center;
+}
+.mb-cover img{ width:40px; height:40px; margin:0 auto; opacity:.9; }
+.mb-cover-en{
+  display:block; margin-top:1.3rem;
+  font-family:var(--latin); font-size:.66rem;
+  letter-spacing:.42em; text-indent:.42em; color:var(--kin);
+  text-transform:uppercase;
+}
+.mb-cover h3{
+  margin-top:.9rem;
+  font-size:clamp(1.14rem,3.2vw,1.3rem); letter-spacing:.16em; color:var(--kin-deep);
+}
+.mb-cover p{
+  margin-top:1.1rem; font-size:.82rem; line-height:2.1; color:var(--sumi-soft);
+}
+.mb-cover .btn-mini{
+  margin-top:1.6rem;
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.62rem 1.3rem; cursor:pointer;
+  font:inherit; font-size:.8rem; letter-spacing:.12em; color:var(--kin-deep);
+  background:var(--washi); border:1px solid var(--line); border-radius:999px;
+  transition:background .3s var(--ease), border-color .3s var(--ease);
+}
+.mb-cover .btn-mini:hover{ background:#fff; border-color:var(--kin); }
+.mb-cover .btn-mini i{
+  width:14px; height:1px; background:var(--kin); position:relative; display:block;
+  animation:mb-swipe 1.9s var(--ease) infinite;
+}
+.mb-cover .btn-mini i::after{
+  content:""; position:absolute; right:0; top:-2.5px;
+  width:6px; height:6px; border-top:1px solid var(--kin); border-right:1px solid var(--kin);
+  transform:rotate(45deg);
+}
+@keyframes mb-swipe{ 0%,100%{ transform:translateX(0); opacity:.5 } 50%{ transform:translateX(5px); opacity:1 } }
+
+/* メンバーカード */
+.mb-card{
+  display:flex; flex-direction:column; align-items:center;
+  padding:clamp(2rem,5vw,2.5rem) clamp(1.3rem,4vw,1.8rem) clamp(1.7rem,4vw,2.1rem);
+  text-align:center; cursor:pointer;
+  font:inherit; color:inherit; -webkit-appearance:none;
+}
+.mb-photo{
+  display:block; width:clamp(128px,33vw,160px); aspect-ratio:1/1;
+  border-radius:50%; overflow:hidden;
+  box-shadow:0 12px 26px -16px rgba(51,48,42,.6);
+}
+.mb-photo img{ width:100%; height:100%; object-fit:cover; }
+.mb-role{
+  display:block; margin-top:1.5rem;
+  font-family:var(--latin); font-size:.63rem;
+  letter-spacing:.28em; text-indent:.28em; color:var(--kin);
+  text-transform:uppercase;
+}
+.mb-kana{ display:block; margin-top:1.15rem; font-size:.68rem; letter-spacing:.2em; color:var(--sumi-soft); }
+.mb-name{ display:block; margin-top:.35rem; font-size:clamp(1.1rem,3vw,1.26rem); font-weight:600; letter-spacing:.14em; }
+.mb-more{
+  display:inline-flex; align-items:center; gap:.45rem; margin-top:1.4rem;
+  font-size:.76rem; letter-spacing:.12em; color:var(--kin-deep);
+  border-bottom:1px solid var(--line); padding-bottom:.3rem;
+  transition:border-color .3s var(--ease);
+}
+.mb-card:hover .mb-more{ border-color:var(--kin); }
+.mb-bio{ display:none; }
+
+/* 操作 */
+.mb-nav{
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(.9rem,3vw,1.5rem); margin-top:-.6rem;
+}
+.mb-arrow{
+  width:40px; height:40px; flex:0 0 auto; padding:0; cursor:pointer;
+  border:1px solid var(--line); border-radius:50%; background:transparent;
+  position:relative; transition:background .3s var(--ease), border-color .3s var(--ease), opacity .3s;
+}
+.mb-arrow:hover{ background:var(--washi-deep); border-color:var(--kin); }
+.mb-arrow::before{
+  content:""; position:absolute; inset:0; margin:auto;
+  width:7px; height:7px;
+  border-top:1.3px solid var(--kin-deep); border-right:1.3px solid var(--kin-deep);
+}
+.mb-arrow[data-dir="1"]::before,
+.mb-arrow[data-dlg="1"]::before{ transform:translateX(-2px) rotate(45deg); }
+.mb-arrow[data-dir="-1"]::before,
+.mb-arrow[data-dlg="-1"]::before{ transform:translateX(2px) rotate(-135deg); }
+.mb-arrow:disabled{ opacity:.25; cursor:default; }
+.mb-arrow:disabled:hover{ background:transparent; border-color:var(--line); }
+.mb-dots{ display:flex; align-items:center; gap:.5rem; }
+.mb-dot{
+  width:7px; height:7px; padding:0; border:0; border-radius:50%; cursor:pointer;
+  background:var(--kin-pale); opacity:.45;
+  transition:opacity .35s var(--ease), transform .35s var(--ease), background .35s var(--ease);
+}
+.mb-dot.is-on{ opacity:1; background:var(--kin); transform:scale(1.3); }
+
+/* フォーカス表示 */
+.mb-modal{
+  position:fixed; inset:0; z-index:92;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(1rem,4vw,2.4rem);
+  background:rgba(38,35,30,.86);
+  opacity:0; transition:opacity .35s ease;
+}
+.mb-modal[hidden]{ display:none; }
+.mb-modal.is-on{ opacity:1; }
+.mb-dialog{
+  position:relative; width:100%; max-width:540px; max-height:86vh; overflow-y:auto;
+  background:var(--washi); border-radius:20px;
+  padding:clamp(2.4rem,6vw,3.1rem) clamp(1.5rem,5vw,2.8rem) clamp(1.8rem,5vw,2.4rem);
+  text-align:center;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.75);
+  transform:translateY(14px) scale(.98);
+  transition:transform .42s var(--ease);
+}
+.mb-modal.is-on .mb-dialog{ transform:none; }
+.mb-dialog .mb-photo{ margin:0 auto; width:clamp(140px,38vw,168px); }
+.mb-dialog .mb-role{ margin-top:1.5rem; }
+.mb-dialog .mb-name{ font-size:clamp(1.2rem,3.4vw,1.4rem); }
+.mb-text{
+  margin-top:clamp(1.6rem,4vw,2rem);
+  padding-top:clamp(1.5rem,4vw,1.9rem);
+  border-top:1px solid var(--line);
+  text-align:left; font-size:.88rem; line-height:2.3; color:var(--sumi-soft);
+}
+.mb-text span{ display:block; }
+.mb-text span + span{ margin-top:1rem; }
+.mb-close{
+  position:absolute; top:.7rem; right:.7rem;
+  width:42px; height:42px; padding:0; cursor:pointer; background:none; border:0;
+}
+.mb-close::before, .mb-close::after{
+  content:""; position:absolute; left:12px; top:20px;
+  width:18px; height:1.4px; background:var(--sumi-soft); border-radius:2px;
+}
+.mb-close::before{ transform:rotate(45deg); }
+.mb-close::after{ transform:rotate(-45deg); }
+.mb-switch{
+  display:flex; align-items:center; justify-content:center; gap:1.1rem;
+  margin-top:clamp(1.6rem,4vw,2rem);
+  padding-top:clamp(1.3rem,3.5vw,1.6rem); border-top:1px solid var(--line);
+}
+.mb-switch .mb-arrow{ width:38px; height:38px; }
+.mb-switch span{ font-size:.72rem; letter-spacing:.16em; color:var(--sumi-soft); font-family:var(--latin); }
+body.mb-open{ overflow:hidden; }
+body.mb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25s; }
+
+@media (min-width:701px){
+  .mb-rail{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 21%, #000 79%, transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 21%, #000 79%, transparent 100%);
+  }
+}
+@media (max-width:700px){
+  .mb-nav{ gap:1rem; }
+  .mb-text{ font-size:.85rem; line-height:2.2; }
+}
+@media (prefers-reduced-motion: reduce){
+  .mb-slide, .mb-modal, .mb-dialog, .mb-dot{ transition:none; }
+  .mb-cover .btn-mini i{ animation:none; }
+}
+
 /* ============ 会員ができること ============ */
 #perks .wrap{ max-width:1100px; }
 .perks{ max-width:1100px; margin:0 auto; display:grid; gap:clamp(1.6rem, 4vw, 2.4rem); }
@@ -1224,6 +1426,108 @@ section[id], div[id]{ scroll-margin-top:92px; }
 
 <div class="rule" aria-hidden="true"></div>
 
+<!-- ============ 11. メンバー紹介 ============ -->
+<!--
+  ★ メンバーを追加するときは、下の <button class="mb-card"> を1つコピーして
+     写真パス（ev/team-○○.jpg）・ローマ字役職・ふりがな・お名前・紹介文を書き換えてください。
+     紹介文は <span> 1つが1段落です。順番は上から表示順になります。
+     ドット（丸いインジケーター）と矢印は自動で増えるので、触る必要はありません。
+     写真は正方形（640×640px 程度）で、顔が中央に来るように切り抜いてください。
+-->
+<section id="members">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Team Koyoribi</span>
+      <h2>チームメンバー紹介</h2>
+      <div class="rule-s" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="mb-stage reveal">
+    <div class="mb-rail" id="mbRail" tabindex="0" role="group" aria-label="チームメンバー紹介。横にスワイプ、または左右キーで切り替えできます。">
+
+      <!-- 表紙 -->
+      <div class="mb-slide mb-cover">
+        <div>
+          <img src="logo-mark.png" alt="" width="40" height="40">
+          <span class="mb-cover-en">Members</span>
+          <h3>メンバー紹介</h3>
+          <p>こよりびを運営している<br>メンバーをご紹介します。</p>
+          <button class="btn-mini" type="button" id="mbStart">めくる<i aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <!-- 01 藤田 括 -->
+      <button class="mb-slide mb-card" type="button">
+        <span class="mb-photo"><img src="ev/team-fujita.jpg" alt="藤田 括" width="640" height="640" loading="lazy" decoding="async"></span>
+        <span class="mb-role">Executive Director</span>
+        <span class="mb-kana">ふじた　くぐり</span>
+        <span class="mb-name">藤田 括</span>
+        <span class="mb-more">詳しく見る</span>
+        <span class="mb-bio">
+          <span>サントリーを退職後、株式会社燈心を創業。</span>
+          <span>何もない自分を支えてくれた人や場所への大きな恩返しを原動力としている。すべての仕事の中心に「ヒト」を置き、心に燈を灯す瞬間を作ろうと日々活動。</span>
+          <span>こよりびの想いを広げる役割を担当。</span>
+        </span>
+      </button>
+
+      <!-- 02 武内 仁志 -->
+      <button class="mb-slide mb-card" type="button">
+        <span class="mb-photo"><img src="ev/team-takeuchi.jpg" alt="武内 仁志" width="640" height="640" loading="lazy" decoding="async"></span>
+        <span class="mb-role">Executive Director</span>
+        <span class="mb-kana">たけうち　ひとし</span>
+        <span class="mb-name">武内 仁志</span>
+        <span class="mb-more">詳しく見る</span>
+        <span class="mb-bio">
+          <span>飲料メーカーに勤めながら、こよりびの共同代表として活動。</span>
+          <span>バリ島でお金では測れない現地の生き方に触れたことを原点に、ありのままを思い出しながら力強く明日を歩める人を増やしたいというビジョンが芽生える。</span>
+          <span>こよりびでは主に体験設計を担当。</span>
+        </span>
+      </button>
+
+      <!-- 03 安藤 はるか -->
+      <button class="mb-slide mb-card" type="button">
+        <span class="mb-photo"><img src="ev/team-ando.jpg" alt="安藤 はるか" width="640" height="640" loading="lazy" decoding="async"></span>
+        <span class="mb-role">Executive Director</span>
+        <span class="mb-kana">あんどう　はるか</span>
+        <span class="mb-name">安藤 はるか</span>
+        <span class="mb-more">詳しく見る</span>
+        <span class="mb-bio">
+          <span>海外大学に在学中。共同代表の二人の想いに共感し、学生の立場から運営に携わっている。</span>
+          <span>イベントを通じて世界や将来の選択肢が広がる感覚を体験。</span>
+          <span>それを原点に、今度は自らが「継灯」することを目指し、新たな人や価値観との出会いを生み出そうと活動。</span>
+        </span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="mb-nav reveal">
+    <button class="mb-arrow" type="button" data-dir="-1" aria-label="前のメンバー"></button>
+    <div class="mb-dots" id="mbDots"></div>
+    <button class="mb-arrow" type="button" data-dir="1" aria-label="次のメンバー"></button>
+  </div>
+</section>
+
+<!-- メンバーのフォーカス表示 -->
+<div class="mb-modal" id="mbModal" hidden>
+  <div class="mb-dialog" role="dialog" aria-modal="true" aria-labelledby="mbDlgName">
+    <button class="mb-close" type="button" id="mbClose" aria-label="閉じる"></button>
+    <span class="mb-photo"><img id="mbDlgImg" src="" alt=""></span>
+    <span class="mb-role" id="mbDlgRole"></span>
+    <span class="mb-kana" id="mbDlgKana"></span>
+    <span class="mb-name" id="mbDlgName"></span>
+    <div class="mb-text" id="mbDlgText"></div>
+    <div class="mb-switch">
+      <button class="mb-arrow" type="button" data-dlg="-1" aria-label="前のメンバー"></button>
+      <span id="mbDlgCount"></span>
+      <button class="mb-arrow" type="button" data-dlg="1" aria-label="次のメンバー"></button>
+    </div>
+  </div>
+</div>
+
+<div class="rule" aria-hidden="true"></div>
+
 <span id="activity" aria-hidden="true"></span>
 <!-- ============ 3. NEWS ============ -->
 <section id="news">
@@ -1744,6 +2048,129 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   document.addEventListener("keydown", e=>{
     if(e.key === "Escape" && !box.hidden) close();
   });
+})();
+
+
+/* メンバー紹介（スワイプ＋フォーカス表示） */
+(function(){
+  const rail = document.getElementById("mbRail");
+  const modal = document.getElementById("mbModal");
+  if(!rail || !modal) return;
+
+  const slides = Array.prototype.slice.call(rail.children);
+  const cards  = slides.filter(s => s.classList.contains("mb-card"));
+  const dotsWrap = document.getElementById("mbDots");
+  const arrows = document.querySelectorAll('.mb-nav .mb-arrow');
+  let cur = 0, ticking = false, lastFocus = null, dlgIdx = 0;
+
+  /* --- ドットを枚数ぶん自動生成 --- */
+  slides.forEach(function(s, i){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "mb-dot";
+    const nm = s.querySelector(".mb-name");
+    b.setAttribute("aria-label", (nm ? nm.textContent : "メンバー紹介") + "を表示");
+    b.addEventListener("click", function(){ go(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function go(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const s = slides[i];
+    rail.scrollTo({ left: s.offsetLeft - (rail.clientWidth - s.offsetWidth) / 2, behavior: "smooth" });
+  }
+  function sync(){
+    const center = rail.scrollLeft + rail.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    slides.forEach(function(s, i){
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+      if(d < bd){ bd = d; best = i; }
+    });
+    cur = best;
+    slides.forEach(function(s, i){ s.classList.toggle("is-active", i === best); });
+    dots.forEach(function(d, i){ d.classList.toggle("is-on", i === best); });
+    arrows.forEach(function(a){
+      a.disabled = (a.dataset.dir === "-1") ? best === 0 : best === slides.length - 1;
+    });
+  }
+  rail.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ sync(); ticking = false; });
+  }, { passive:true });
+  window.addEventListener("resize", sync);
+
+  arrows.forEach(function(a){
+    a.addEventListener("click", function(){ go(cur + Number(a.dataset.dir)); });
+  });
+  const start = document.getElementById("mbStart");
+  if(start) start.addEventListener("click", function(){ go(1); });
+
+  rail.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ e.preventDefault(); go(cur + 1); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); go(cur - 1); }
+  });
+
+  /* --- フォーカス表示 --- */
+  const dlg = {
+    img:   document.getElementById("mbDlgImg"),
+    role:  document.getElementById("mbDlgRole"),
+    kana:  document.getElementById("mbDlgKana"),
+    name:  document.getElementById("mbDlgName"),
+    text:  document.getElementById("mbDlgText"),
+    count: document.getElementById("mbDlgCount")
+  };
+  function fill(i){
+    const c = cards[i];
+    if(!c) return;
+    dlgIdx = i;
+    const pic = c.querySelector(".mb-photo img");
+    dlg.img.src = pic.getAttribute("src");
+    dlg.img.alt = pic.getAttribute("alt") || "";
+    dlg.role.textContent = c.querySelector(".mb-role").textContent;
+    dlg.kana.textContent = c.querySelector(".mb-kana").textContent;
+    dlg.name.textContent = c.querySelector(".mb-name").textContent;
+    dlg.text.innerHTML   = c.querySelector(".mb-bio").innerHTML;
+    dlg.count.textContent = (i + 1) + " / " + cards.length;
+    modal.querySelectorAll("[data-dlg]").forEach(function(b){
+      b.disabled = (b.dataset.dlg === "-1") ? i === 0 : i === cards.length - 1;
+    });
+    go(slides.indexOf(c));
+  }
+  function openDlg(i){
+    lastFocus = cards[i];
+    fill(i);
+    modal.hidden = false;
+    requestAnimationFrame(function(){
+      modal.classList.add("is-on");
+      document.body.classList.add("mb-open");
+      document.getElementById("mbClose").focus();
+    });
+  }
+  function closeDlg(){
+    modal.classList.remove("is-on");
+    document.body.classList.remove("mb-open");
+    setTimeout(function(){
+      if(!modal.classList.contains("is-on")){ modal.hidden = true; dlg.img.src = ""; }
+      if(lastFocus) lastFocus.focus();
+    }, 380);
+  }
+  cards.forEach(function(c, i){
+    c.addEventListener("click", function(){ openDlg(i); });
+  });
+  document.getElementById("mbClose").addEventListener("click", closeDlg);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeDlg(); });
+  modal.querySelectorAll("[data-dlg]").forEach(function(b){
+    b.addEventListener("click", function(){ fill(dlgIdx + Number(b.dataset.dlg)); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(modal.hidden) return;
+    if(e.key === "Escape") closeDlg();
+    if(e.key === "ArrowRight") fill(Math.min(cards.length - 1, dlgIdx + 1));
+    if(e.key === "ArrowLeft")  fill(Math.max(0, dlgIdx - 1));
+  });
+
+  sync();
 })();
 
 /* FAQ:外側の折りたたみ */
