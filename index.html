@@ -572,8 +572,8 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 
 /* ============ メンバー紹介 ============ */
 .mb-stage{
-  --mb-w: clamp(250px, 76vw, 320px);
-  max-width:min(100%, 660px);
+  --mb-w: clamp(255px, 80vw, 390px);
+  max-width:min(100%, 780px);
   margin:0 auto;
 }
 .mb-rail{
@@ -584,8 +584,6 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none; -ms-overflow-style:none;
   padding:clamp(1.4rem,4vw,2rem) calc(50% - var(--mb-w)/2) clamp(3.2rem,7vw,4.2rem);
-  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-          mask-image:linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
 .mb-rail::-webkit-scrollbar{ display:none; }
 .mb-rail:focus-visible{ outline:1px solid var(--kin); outline-offset:6px; border-radius:24px; }
@@ -607,39 +605,40 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 
 /* 表紙 */
 .mb-cover{
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(158deg, var(--washi-deep), #F6EFDE);
-  padding:clamp(2.4rem,6vw,3rem) clamp(1.4rem,4vw,1.9rem);
-  text-align:center;
+  display:flex; flex-direction:column; align-items:stretch;
+  padding:0; overflow:hidden; text-align:center;
 }
-.mb-cover img{ width:40px; height:40px; margin:0 auto; opacity:.9; }
+.mb-cover-main{
+  flex:1 1 auto; aspect-ratio:769/546;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:clamp(1.2rem,4vw,1.8rem);
+  background:linear-gradient(158deg, var(--washi-deep), #F6EFDE);
+}
+.mb-cover img{ width:clamp(30px,8vw,38px); height:auto; opacity:.9; }
 .mb-cover-en{
-  display:block; margin-top:1.3rem;
+  display:block; margin-top:.9rem;
   font-family:var(--latin); font-size:.66rem;
   letter-spacing:.42em; text-indent:.42em; color:var(--kin);
   text-transform:uppercase;
 }
 .mb-cover h3{
-  margin-top:.9rem;
-  font-size:clamp(1.14rem,3.2vw,1.3rem); letter-spacing:.16em; color:var(--kin-deep);
+  margin-top:.7rem;
+  font-size:clamp(1.08rem,3.2vw,1.26rem); letter-spacing:.16em; color:var(--kin-deep);
 }
 .mb-cover p{
-  margin-top:1.1rem; font-size:.82rem; line-height:2.1; color:var(--sumi-soft);
+  margin-top:.75rem; font-size:.78rem; line-height:1.95; color:var(--sumi-soft);
 }
-.mb-cover .btn-mini{
-  margin-top:1.6rem;
-  display:inline-flex; align-items:center; gap:.5rem;
-  padding:.62rem 1.3rem; cursor:pointer;
-  font:inherit; font-size:.8rem; letter-spacing:.12em; color:var(--kin-deep);
-  background:var(--washi); border:1px solid var(--line); border-radius:999px;
-  transition:background .3s var(--ease), border-color .3s var(--ease);
+.mb-cover .mb-more{
+  display:flex; align-items:center; justify-content:center; gap:.55rem;
+  cursor:pointer; border:0; border-top:1px solid var(--line);
+  font:inherit; font-size:.76rem; letter-spacing:.14em;
+  width:100%;
 }
-.mb-cover .btn-mini:hover{ background:#fff; border-color:var(--kin); }
-.mb-cover .btn-mini i{
+.mb-cover .mb-more i{
   width:14px; height:1px; background:var(--kin); position:relative; display:block;
   animation:mb-swipe 1.9s var(--ease) infinite;
 }
-.mb-cover .btn-mini i::after{
+.mb-cover .mb-more i::after{
   content:""; position:absolute; right:0; top:-2.5px;
   width:6px; height:6px; border-top:1px solid var(--kin); border-right:1px solid var(--kin);
   transform:rotate(45deg);
@@ -648,33 +647,24 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 
 /* メンバーカード */
 .mb-card{
-  display:flex; flex-direction:column; align-items:center;
-  padding:clamp(2rem,5vw,2.5rem) clamp(1.3rem,4vw,1.8rem) clamp(1.7rem,4vw,2.1rem);
+  display:flex; flex-direction:column; align-items:stretch;
+  padding:0; overflow:hidden; position:relative;
   text-align:center; cursor:pointer;
-  font:inherit; color:inherit; -webkit-appearance:none;
+  font:inherit; color:inherit; -webkit-appearance:none; appearance:none;
 }
-.mb-photo{
-  display:block; width:clamp(128px,33vw,160px); aspect-ratio:1/1;
-  border-radius:50%; overflow:hidden;
-  box-shadow:0 12px 26px -16px rgba(51,48,42,.6);
-}
-.mb-photo img{ width:100%; height:100%; object-fit:cover; }
-.mb-role{
-  display:block; margin-top:1.5rem;
-  font-family:var(--latin); font-size:.63rem;
-  letter-spacing:.28em; text-indent:.28em; color:var(--kin);
-  text-transform:uppercase;
-}
-.mb-kana{ display:block; margin-top:1.15rem; font-size:.68rem; letter-spacing:.2em; color:var(--sumi-soft); }
-.mb-name{ display:block; margin-top:.35rem; font-size:clamp(1.1rem,3vw,1.26rem); font-weight:600; letter-spacing:.14em; }
+.mb-shot{ display:block; width:100%; }
+.mb-shot img{ display:block; width:100%; height:auto; }
 .mb-more{
-  display:inline-flex; align-items:center; gap:.45rem; margin-top:1.4rem;
-  font-size:.76rem; letter-spacing:.12em; color:var(--kin-deep);
-  border-bottom:1px solid var(--line); padding-bottom:.3rem;
-  transition:border-color .3s var(--ease);
+  display:block; padding:.85rem 1rem;
+  border-top:1px solid var(--line); background:var(--washi);
+  font-size:.76rem; letter-spacing:.14em; color:var(--kin-deep);
+  transition:background .3s var(--ease), color .3s var(--ease);
 }
-.mb-card:hover .mb-more{ border-color:var(--kin); }
-.mb-bio{ display:none; }
+.mb-card:hover .mb-more{ background:var(--washi-deep); color:var(--kin); }
+.mb-name, .mb-bio{
+  position:absolute; width:1px; height:1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
 
 /* 操作 */
 .mb-nav{
@@ -717,29 +707,39 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 .mb-modal[hidden]{ display:none; }
 .mb-modal.is-on{ opacity:1; }
 .mb-dialog{
-  position:relative; width:100%; max-width:540px; max-height:86vh; overflow-y:auto;
-  background:var(--washi); border-radius:20px;
-  padding:clamp(2.4rem,6vw,3.1rem) clamp(1.5rem,5vw,2.8rem) clamp(1.8rem,5vw,2.4rem);
+  position:relative; width:100%; max-width:min(96vw, 880px);
+  max-height:88vh; overflow-y:auto;
+  background:var(--washi); border-radius:16px; overflow-x:hidden;
   text-align:center;
   box-shadow:0 40px 90px -40px rgba(0,0,0,.75);
   transform:translateY(14px) scale(.98);
   transition:transform .42s var(--ease);
 }
 .mb-modal.is-on .mb-dialog{ transform:none; }
-.mb-dialog .mb-photo{ margin:0 auto; width:clamp(140px,38vw,168px); }
-.mb-dialog .mb-role{ margin-top:1.5rem; }
-.mb-dialog .mb-name{ font-size:clamp(1.2rem,3.4vw,1.4rem); }
+.mb-dialog .mb-shot img{ width:100%; height:auto; }
+.mb-dlg-body{ padding:clamp(1.4rem,4vw,1.8rem) clamp(1.3rem,4vw,2.2rem) clamp(1.5rem,4vw,1.9rem); }
+.mb-dialog .mb-name{
+  position:static; width:auto; height:auto; clip-path:none; white-space:normal;
+  display:block; font-size:clamp(1.05rem,3vw,1.2rem); font-weight:600; letter-spacing:.14em;
+}
 .mb-text{
-  margin-top:clamp(1.6rem,4vw,2rem);
-  padding-top:clamp(1.5rem,4vw,1.9rem);
+  margin-top:clamp(1.1rem,3vw,1.4rem);
+  padding-top:clamp(1.1rem,3vw,1.4rem);
   border-top:1px solid var(--line);
-  text-align:left; font-size:.88rem; line-height:2.3; color:var(--sumi-soft);
+  text-align:left; font-size:.87rem; line-height:2.25; color:var(--sumi-soft);
 }
 .mb-text span{ display:block; }
-.mb-text span + span{ margin-top:1rem; }
+.mb-text span + span{ margin-top:.9rem; }
+/* カード画像だけで文字が十分読める幅では、重複する本文を隠す */
+@media (min-width:860px){
+  .mb-dialog .mb-name, .mb-dialog .mb-text{ display:none; }
+  .mb-dlg-body{ padding:.9rem 1.2rem 1rem; }
+  .mb-dlg-body .mb-switch{ margin-top:0; padding-top:0; border-top:0; }
+}
 .mb-close{
-  position:absolute; top:.7rem; right:.7rem;
-  width:42px; height:42px; padding:0; cursor:pointer; background:none; border:0;
+  position:absolute; top:.5rem; right:.5rem; z-index:2;
+  width:42px; height:42px; padding:0; cursor:pointer; border:0;
+  background:rgba(249,246,239,.82); border-radius:50%;
 }
 .mb-close::before, .mb-close::after{
   content:""; position:absolute; left:12px; top:20px;
@@ -1429,10 +1429,12 @@ section[id], div[id]{ scroll-margin-top:92px; }
 <!-- ============ 11. メンバー紹介 ============ -->
 <!--
   ★ メンバーを追加するときは、下の <button class="mb-card"> を1つコピーして
-     写真パス（ev/team-○○.jpg）・ローマ字役職・ふりがな・お名前・紹介文を書き換えてください。
-     紹介文は <span> 1つが1段落です。順番は上から表示順になります。
+     カード画像（ev/team-○○.jpg）・拡大用画像（data-lg の ev/team-○○-lg.jpg）・
+     お名前・紹介文を書き換えてください。
+     紹介文は <span> 1つが1段落で、スマホの拡大表示で読まれる本文です。
      ドット（丸いインジケーター）と矢印は自動で増えるので、触る必要はありません。
-     写真は正方形（640×640px 程度）で、顔が中央に来るように切り抜いてください。
+     画像は紹介スライドのPDFから書き出したものです。カード用は横769px、
+     拡大用は横1602pxで、どちらも同じ比率（横長）に揃えてください。
 -->
 <section id="members">
   <div class="wrap">
@@ -1448,36 +1450,32 @@ section[id], div[id]{ scroll-margin-top:92px; }
 
       <!-- 表紙 -->
       <div class="mb-slide mb-cover">
-        <div>
+        <div class="mb-cover-main">
           <img src="logo-mark.png" alt="" width="40" height="40">
           <span class="mb-cover-en">Members</span>
           <h3>メンバー紹介</h3>
           <p>こよりびを運営している<br>メンバーをご紹介します。</p>
-          <button class="btn-mini" type="button" id="mbStart">めくる<i aria-hidden="true"></i></button>
         </div>
+        <button class="mb-more" type="button" id="mbStart">めくる<i aria-hidden="true"></i></button>
       </div>
 
       <!-- 01 藤田 括 -->
-      <button class="mb-slide mb-card" type="button">
-        <span class="mb-photo"><img src="ev/team-fujita.jpg" alt="藤田 括" width="640" height="640" loading="lazy" decoding="async"></span>
-        <span class="mb-role">Executive Director</span>
-        <span class="mb-kana">ふじた　くぐり</span>
-        <span class="mb-name">藤田 括</span>
+      <button class="mb-slide mb-card" type="button" data-lg="ev/team-fujita-lg.jpg">
+        <span class="mb-shot"><img src="ev/team-fujita.jpg" alt="藤田 括（Executive Director）の紹介カード" width="769" height="546" loading="lazy" decoding="async"></span>
         <span class="mb-more">詳しく見る</span>
+        <span class="mb-name">藤田 括</span>
         <span class="mb-bio">
           <span>サントリーを退職後、株式会社燈心を創業。</span>
-          <span>何もない自分を支えてくれた人や場所への大きな恩返しを原動力としている。すべての仕事の中心に「ヒト」を置き、心に燈を灯す瞬間を作ろうと日々活動。</span>
+          <span>何もない自分を支えてくれた人や場所への大きな恩返しを原動力としている。すべての仕事の中心に「ヒト」を置き、心に燈を灯す瞬間を創ろうと日々活動。</span>
           <span>こよりびの想いを広げる役割を担当。</span>
         </span>
       </button>
 
       <!-- 02 武内 仁志 -->
-      <button class="mb-slide mb-card" type="button">
-        <span class="mb-photo"><img src="ev/team-takeuchi.jpg" alt="武内 仁志" width="640" height="640" loading="lazy" decoding="async"></span>
-        <span class="mb-role">Executive Director</span>
-        <span class="mb-kana">たけうち　ひとし</span>
-        <span class="mb-name">武内 仁志</span>
+      <button class="mb-slide mb-card" type="button" data-lg="ev/team-takeuchi-lg.jpg">
+        <span class="mb-shot"><img src="ev/team-takeuchi.jpg" alt="武内 仁志（Executive Director）の紹介カード" width="769" height="546" loading="lazy" decoding="async"></span>
         <span class="mb-more">詳しく見る</span>
+        <span class="mb-name">武内 仁志</span>
         <span class="mb-bio">
           <span>飲料メーカーに勤めながら、こよりびの共同代表として活動。</span>
           <span>バリ島でお金では測れない現地の生き方に触れたことを原点に、ありのままを思い出しながら力強く明日を歩める人を増やしたいというビジョンが芽生える。</span>
@@ -1486,15 +1484,13 @@ section[id], div[id]{ scroll-margin-top:92px; }
       </button>
 
       <!-- 03 安藤 はるか -->
-      <button class="mb-slide mb-card" type="button">
-        <span class="mb-photo"><img src="ev/team-ando.jpg" alt="安藤 はるか" width="640" height="640" loading="lazy" decoding="async"></span>
-        <span class="mb-role">Executive Director</span>
-        <span class="mb-kana">あんどう　はるか</span>
-        <span class="mb-name">安藤 はるか</span>
+      <button class="mb-slide mb-card" type="button" data-lg="ev/team-ando-lg.jpg">
+        <span class="mb-shot"><img src="ev/team-ando.jpg" alt="安藤 はるか（Executive Director）の紹介カード" width="769" height="546" loading="lazy" decoding="async"></span>
         <span class="mb-more">詳しく見る</span>
+        <span class="mb-name">安藤 はるか</span>
         <span class="mb-bio">
           <span>海外大学に在学中。共同代表の二人の想いに共感し、学生の立場から運営に携わっている。</span>
-          <span>イベントを通じて世界や将来の選択肢が広がる感覚を体験。</span>
+          <span>自身もこよりびイベントを通じて世界や将来の選択肢が広がる感覚を体験。</span>
           <span>それを原点に、今度は自らが「継灯」することを目指し、新たな人や価値観との出会いを生み出そうと活動。</span>
         </span>
       </button>
@@ -1513,15 +1509,15 @@ section[id], div[id]{ scroll-margin-top:92px; }
 <div class="mb-modal" id="mbModal" hidden>
   <div class="mb-dialog" role="dialog" aria-modal="true" aria-labelledby="mbDlgName">
     <button class="mb-close" type="button" id="mbClose" aria-label="閉じる"></button>
-    <span class="mb-photo"><img id="mbDlgImg" src="" alt=""></span>
-    <span class="mb-role" id="mbDlgRole"></span>
-    <span class="mb-kana" id="mbDlgKana"></span>
-    <span class="mb-name" id="mbDlgName"></span>
-    <div class="mb-text" id="mbDlgText"></div>
-    <div class="mb-switch">
-      <button class="mb-arrow" type="button" data-dlg="-1" aria-label="前のメンバー"></button>
-      <span id="mbDlgCount"></span>
-      <button class="mb-arrow" type="button" data-dlg="1" aria-label="次のメンバー"></button>
+    <span class="mb-shot"><img id="mbDlgImg" src="" alt=""></span>
+    <div class="mb-dlg-body">
+      <span class="mb-name" id="mbDlgName"></span>
+      <div class="mb-text" id="mbDlgText"></div>
+      <div class="mb-switch">
+        <button class="mb-arrow" type="button" data-dlg="-1" aria-label="前のメンバー"></button>
+        <span id="mbDlgCount"></span>
+        <button class="mb-arrow" type="button" data-dlg="1" aria-label="次のメンバー"></button>
+      </div>
     </div>
   </div>
 </div>
@@ -2114,8 +2110,6 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   /* --- フォーカス表示 --- */
   const dlg = {
     img:   document.getElementById("mbDlgImg"),
-    role:  document.getElementById("mbDlgRole"),
-    kana:  document.getElementById("mbDlgKana"),
     name:  document.getElementById("mbDlgName"),
     text:  document.getElementById("mbDlgText"),
     count: document.getElementById("mbDlgCount")
@@ -2124,11 +2118,9 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     const c = cards[i];
     if(!c) return;
     dlgIdx = i;
-    const pic = c.querySelector(".mb-photo img");
-    dlg.img.src = pic.getAttribute("src");
+    const pic = c.querySelector(".mb-shot img");
+    dlg.img.src = c.dataset.lg || pic.getAttribute("src");
     dlg.img.alt = pic.getAttribute("alt") || "";
-    dlg.role.textContent = c.querySelector(".mb-role").textContent;
-    dlg.kana.textContent = c.querySelector(".mb-kana").textContent;
     dlg.name.textContent = c.querySelector(".mb-name").textContent;
     dlg.text.innerHTML   = c.querySelector(".mb-bio").innerHTML;
     dlg.count.textContent = (i + 1) + " / " + cards.length;
