@@ -154,12 +154,19 @@ nav.global a.current{ color:var(--kin-deep); }
 /* ---------- フッター ---------- */
 footer.site{
   border-top:1px solid var(--line);
-  padding:4rem 0 3rem;
+  padding:4rem 1.5rem 3rem;
   text-align:center;
   color:var(--sumi-soft);
   font-size:.82rem;
   letter-spacing:.14em;
 }
+/* リンクの行は折り返しても崩れないように */
+footer.site .foot-nav{
+  display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center;
+  gap:.3rem .55rem;
+}
+footer.site .foot-nav a{ display:inline-block; }
 footer.site .foot-logo{ width:150px; margin:0 auto 1.6rem; }
 footer.site .foot-logo img{ width:100%; height:auto; display:block; }
 footer.site .latin{
@@ -185,6 +192,12 @@ footer.site .copy{ margin-top:1.6rem; font-size:.72rem; opacity:.75; }
 }
 
 /* ---------- モバイル ---------- */
+@media (max-width:700px){
+  /* 狭い画面では区切りの「｜」を消し、余白で区切る */
+  footer.site{ padding:3.4rem 1.3rem 2.6rem; }
+  footer.site .foot-nav{ gap:.8rem 1.2rem; }
+  footer.site .foot-nav span{ display:none; }
+}
 @media (max-width:640px){
   nav.global{ gap:1rem; }
   nav.global a{ font-size:.78rem; letter-spacing:.14em; }
