@@ -8,6 +8,7 @@
 
   var MENU = [
     { label:"こよりびについて", href:"#about" },
+    { label:"メンバー紹介",     href:"#members" },
     { label:"これからの活動",   href:"#activity", children:[
         { label:"NEWS",        href:"#news"   },
         { label:"REPORT",      href:"#report" },
