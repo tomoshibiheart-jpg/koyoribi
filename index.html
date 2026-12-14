@@ -595,8 +595,11 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
   background:#FDFBF7;
   border:1px solid var(--line);
   box-shadow:0 24px 44px -30px rgba(51,48,42,.55), 0 3px 10px -5px rgba(51,48,42,.10);
-  transform:scale(.9); opacity:.48;
-  transition:transform .55s var(--ease), opacity .55s var(--ease), box-shadow .55s var(--ease);
+  transform:scale(.9); opacity:.5;
+  /* 拡大と明るさは指の動きに合わせてJSが毎フレーム更新するため、
+     ここにトランジションを掛けない（掛けると反応が遅れて見える） */
+  transition:box-shadow .28s var(--ease);
+  will-change:transform, opacity;
 }
 .mb-slide.is-active{
   transform:none; opacity:1;
@@ -2151,11 +2154,21 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     const s = slides[i];
     rail.scrollTo({ left: s.offsetLeft - (rail.clientWidth - s.offsetWidth) / 2, behavior: "smooth" });
   }
+  const softMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function sync(){
     const center = rail.scrollLeft + rail.clientWidth / 2;
+    const step = slides.length > 1
+      ? (slides[1].offsetLeft - slides[0].offsetLeft)
+      : slides[0].offsetWidth;
     let best = 0, bd = Infinity;
     slides.forEach(function(s, i){
       const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+      /* 0 = 中央、1 = 隣。指を動かした分だけその場で見た目が変わる */
+      const t = step ? Math.min(1, d / step) : 1;
+      /* 指を動かし始めた瞬間から手応えが出るよう、立ち上がりを速める */
+      const e = t * Math.sqrt(t);
+      s.style.opacity = (1 - 0.5 * e).toFixed(3);
+      s.style.transform = softMotion ? "none" : "scale(" + (1 - 0.1 * e).toFixed(4) + ")";
       if(d < bd){ bd = d; best = i; }
     });
     cur = best;
