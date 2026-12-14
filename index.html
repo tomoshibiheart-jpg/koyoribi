@@ -2149,25 +2149,34 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   });
   const dots = Array.prototype.slice.call(dotsWrap.children);
 
+  /* 画面上の実測で位置を出す。offsetLeft は基準となる親が状況で変わり、
+     PC表示では左右の余白ぶんズレるため使わない */
+  function midOf(el){
+    const b = el.getBoundingClientRect();
+    return b.left + b.width / 2;   /* 拡大は中心基準なので、中心の位置は変わらない */
+  }
+  function railMid(){
+    const b = rail.getBoundingClientRect();
+    return b.left + b.width / 2;
+  }
   function go(i){
     i = Math.max(0, Math.min(slides.length - 1, i));
-    const s = slides[i];
-    rail.scrollTo({ left: s.offsetLeft - (rail.clientWidth - s.offsetWidth) / 2, behavior: "smooth" });
+    rail.scrollTo({ left: rail.scrollLeft + (midOf(slides[i]) - railMid()), behavior: "smooth" });
   }
   const softMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function sync(){
-    const center = rail.scrollLeft + rail.clientWidth / 2;
+    const center = railMid();
     const step = slides.length > 1
-      ? (slides[1].offsetLeft - slides[0].offsetLeft)
-      : slides[0].offsetWidth;
+      ? Math.abs(midOf(slides[1]) - midOf(slides[0]))
+      : rail.clientWidth;
     let best = 0, bd = Infinity;
     slides.forEach(function(s, i){
-      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+      const d = Math.abs(midOf(s) - center);
       /* 0 = 中央、1 = 隣。指を動かした分だけその場で見た目が変わる */
       const t = step ? Math.min(1, d / step) : 1;
       /* 指を動かし始めた瞬間から手応えが出るよう、立ち上がりを速める */
-      const e = t * Math.sqrt(t);
-      s.style.opacity = (1 - 0.5 * e).toFixed(3);
+      const e = Math.pow(t, 1.8);
+      s.style.opacity = (1 - 0.42 * e).toFixed(3);
       s.style.transform = softMotion ? "none" : "scale(" + (1 - 0.1 * e).toFixed(4) + ")";
       if(d < bd){ bd = d; best = i; }
     });
@@ -2178,11 +2187,19 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
       a.disabled = (a.dataset.dir === "-1") ? best === 0 : best === slides.length - 1;
     });
   }
-  rail.addEventListener("scroll", function(){
-    if(ticking) return;
-    ticking = true;
-    requestAnimationFrame(function(){ sync(); ticking = false; });
-  }, { passive:true });
+  let settle = 0;
+  function onScroll(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; sync(); });
+    }
+    /* 最後の1回を取りこぼすと中途半端な明るさで止まるので、止まった直後に必ず合わせ直す */
+    clearTimeout(settle);
+    settle = setTimeout(sync, 90);
+  }
+  rail.addEventListener("scroll", onScroll, { passive:true });
+  rail.addEventListener("scrollend", sync);
+  rail.addEventListener("touchend", onScroll, { passive:true });
   window.addEventListener("resize", sync);
 
   arrows.forEach(function(a){
