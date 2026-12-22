@@ -570,6 +570,28 @@ body.lb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25
 }
 .feel-close strong{ display:block; margin-top:1rem; color:var(--sumi); font-weight:600; font-size:1.04rem; letter-spacing:.06em; }
 
+/* ============ マガジンの誌面例 ============ */
+.mag-sample{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:clamp(.7rem, 2.4vw, 1.3rem);
+  max-width:700px; margin:clamp(2.2rem,5vw,3rem) auto 0;
+}
+.mag-shot{
+  display:block; padding:0; cursor:zoom-in; line-height:0; overflow:hidden;
+  background:var(--washi-deep); border:1px solid var(--line);
+  box-shadow:0 18px 36px -26px rgba(51,48,42,.55);
+  transition:box-shadow .4s var(--ease), transform .4s var(--ease);
+}
+.mag-shot img{ width:100%; height:auto; display:block; transition:opacity .4s; }
+.mag-shot:hover{ transform:translateY(-3px); box-shadow:0 26px 48px -24px rgba(51,48,42,.6); }
+.mag-shot:hover img{ opacity:.94; }
+.mag-shot:focus{ outline:none; }
+.mag-shot:focus-visible{ outline:1.5px solid var(--kin); outline-offset:3px; }
+.mag-note{
+  margin-top:clamp(.9rem,2.4vw,1.2rem); text-align:center;
+  font-size:.74rem; letter-spacing:.1em; color:var(--sumi-soft);
+}
+
 /* ============ メンバー紹介 ============ */
 .mb-stage{
   --mb-w: clamp(250px, 78vw, 312px);
@@ -1572,6 +1594,22 @@ section[id], div[id]{ scroll-margin-top:92px; }
         </span>
       </button>
 
+      <!-- 07 谷畑 耀 -->
+      <button class="mb-slide mb-card" type="button">
+        <span class="mb-card-main">
+          <span class="mb-face"><img src="ev/face-tanihata.jpg" alt="谷畑 耀" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="mb-role">Organization Designer</span>
+          <span class="mb-kana">たにはた　あきら</span>
+          <span class="mb-name">谷畑 耀</span>
+        </span>
+        <span class="mb-more">詳しく見る</span>
+        <span class="mb-bio">
+          <span>飲料メーカーでシステムエンジニアとして働く傍ら、共同代表の想いに共感し、こよりびの一員として活動。</span>
+          <span>バリ島での人との出会いや、そこにあふれる笑顔をきっかけに、誰もが心躍る、ワクワクに満ちた世界をつくりたいと考えるように。</span>
+          <span>現在は、こよりびの組織設計を担当し、一人ひとりが自分らしく挑戦し、つながり続けられる組織づくりに取り組んでいる。</span>
+        </span>
+      </button>
+
     </div>
   </div>
 
@@ -1779,6 +1817,22 @@ section[id], div[id]{ scroll-margin-top:92px; }
       ご縁をいただいた方々の活動と、その背景にある想いをお届けするメディアです。
       誰かの生き方に触れることが、自分自身の生き方を見つめ直すきっかけになるかもしれません。
     </p>
+
+    <!--
+      ★ 誌面の例を差し替える・増やすときは、下の <button class="mag-shot"> を
+         コピーして src と data-full の画像パスを書き換えてください。
+         縦長（高さ÷幅がだいたい1.4）の画像で揃えると並びが崩れません。
+    -->
+    <div class="mag-sample reveal">
+      <button class="mag-shot" type="button" data-full="ev/mag-01.jpg">
+        <img src="ev/mag-01.jpg" alt="こよりびマガジン「my BE」誌面例：武内 仁志 プロフィール" width="588" height="828" loading="lazy" decoding="async">
+      </button>
+      <button class="mag-shot" type="button" data-full="ev/mag-02.jpg">
+        <img src="ev/mag-02.jpg" alt="こよりびマガジン「my BE」誌面例：武内 仁志 インタビュー" width="892" height="1261" loading="lazy" decoding="async">
+      </button>
+    </div>
+    <p class="mag-note reveal">誌面の一例です。タップすると大きく表示されます。</p>
+
     <div class="feed-more reveal">
       <a class="link-line" href="magazine.html">こよりびマガジンを読む<span class="arrow" aria-hidden="true">→</span></a>
     </div>
@@ -2112,7 +2166,7 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     }, 360);
   }
 
-  document.querySelectorAll(".snap").forEach(btn=>{
+  document.querySelectorAll(".snap, .mag-shot").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       last = btn;
       const pic = btn.querySelector("img");
