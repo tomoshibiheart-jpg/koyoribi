@@ -17,13 +17,19 @@
    タブを閉じて開き直すと、また最初の1回として再生されます。 */
 (function(){
   try{
-    if(location.hash || sessionStorage.getItem("koyoribi.opening") === "done"){
+    if(location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("koyoribi.opening") === "done"){
       document.documentElement.className += " no-op";
     }else{
       sessionStorage.setItem("koyoribi.opening", "done");
     }
   }catch(e){ /* プライベートモード等では毎回再生 */ }
 })();
+// 縦横どちらか一方の森だけを先読みする。
+const forestImage = new Image();
+if(!document.documentElement.classList.contains("no-op")){
+  forestImage.fetchPriority = "high";
+  forestImage.src = innerWidth < innerHeight ? "forest-portrait.webp" : "forest-wide.webp";
+}
 </script>
 <style>
 /* 折り返し単位(スマホで不自然な改行を防ぐ) */
@@ -32,43 +38,57 @@
 /* ============ オープニング(木々が寄り添い、木漏れ日が生まれる) ============ */
 #opening{
   position:fixed; inset:0; z-index:200; overflow:hidden; isolation:isolate;
-  background:linear-gradient(#76866d,#fcf2c9 48%,#aca96e 64%,#394c39);
-  animation:openOut .72s ease 3.85s forwards;
+  background:var(--washi);
+  will-change:opacity;
+  animation:openOut .85s ease 3.55s both;
 }
-#opening canvas, .op-mist, .op-light{ position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+/* 画像の上段・中段・下段に遠景・中景・前景を収録。再生中は位置と透明度だけを変える。 */
+.op-plane, .op-light, .op-mist{
+  position:absolute; inset:0; pointer-events:none;
+}
+.op-plane{
+  background-image:var(--forest);
+  background-size:100% calc(300% + 6px);
+  background-position:center -1px;
+  will-change:transform;
+  animation:throughTrees 4.32s cubic-bezier(.32,.18,.58,.93) .18s both;
+  --zoom:1.32;
+}
+.op-mid{ background-position:center center; --zoom:1.92; }
+.op-near{ background-position:center calc(100% + 1px); --zoom:3.16; }
+@keyframes throughTrees{ from{ transform:translateZ(0) scale(1.001); } to{ transform:translateZ(0) scale(var(--zoom)); } }
 .op-light{
-  background:radial-gradient(ellipse at 50% 44%,#fffae2 0%,#ffedac88 15%,transparent 53%);
-  mix-blend-mode:screen;
+  background:radial-gradient(ellipse at 50% 44%,#fffae2 0%,#ffedac70 16%,transparent 53%);
 }
 .op-mist{
   background:radial-gradient(ellipse at center,#fffcf2 12%,#fbf7ebee 42%,#f9f6ef77 93%);
-  animation:mist 3.7s ease both;
+  will-change:opacity;
+  animation:mist 3.55s cubic-bezier(.38,.04,.52,1) .35s both;
 }
-@keyframes mist{ 0%,22%{opacity:0} 75%{opacity:.88} 100%{opacity:1} }
+@keyframes mist{ from{opacity:.001} to{opacity:1} }
 .op-logo{
-  position:absolute; inset:0; margin:auto; width:min(82vw,57vh,470px); mix-blend-mode:multiply; height:max-content;
-  text-align:center; animation:approach 3.75s both;
+  position:absolute; inset:0; margin:auto; width:min(82vw,57vh,470px); height:max-content;
+  mix-blend-mode:multiply; text-align:center; will-change:transform;
+  animation:approach 4.27s cubic-bezier(.39,.08,.35,.95) .18s both, emerge 1.25s ease .48s both;
 }
 .op-logo img{ width:100%; height:auto; }
-@keyframes approach{
-  0%,17%{ transform:scale(.14); opacity:0; filter:blur(6px); }
-  38%{ transform:scale(.28); opacity:.65; filter:blur(1px); }
-  65%{ transform:scale(.83); opacity:1; filter:none; }
-  100%{ transform:scale(1); opacity:1; filter:none; }
-}
+@keyframes approach{ from{transform:scale(.09)} to{transform:scale(1.06)} }
+@keyframes emerge{ from{opacity:.001} to{opacity:1} }
 .op-word{
   position:absolute; width:100vw; left:50%; transform:translateX(-50%);
   margin-top:0; font-size:clamp(.68rem,3vw,.86rem);
-  letter-spacing:.18em; color:var(--sumi-soft); animation:opText .9s 2.45s backwards;
+  letter-spacing:.18em; color:var(--sumi-soft); animation:emerge .95s 2.2s backwards;
 }
-@keyframes opText{ from{opacity:0; translate:0 9px;} }
+/* デコードと初回描画が終わるまで本編を含む時計を揃えておく。 */
+html:not(.op-playing) #opening, html:not(.op-playing) #opening *,
+html:not(.op-playing) .hero-load, html:not(.op-playing) .scroll-cue{ animation-play-state:paused; }
 .op-skip{
   position:absolute; bottom:max(1.4rem,env(safe-area-inset-bottom)); right:5%;
   background:#faf7eddb; color:var(--sumi); border:1px solid #fff8; border-radius:24px;
   font:inherit; font-size:.75rem; letter-spacing:.16em; padding:.55rem 1.15rem; cursor:pointer;
 }
 .op-skip:hover{ background:var(--washi); }
-@keyframes openOut{ to{ opacity:0; visibility:hidden; } }
+@keyframes openOut{ from{opacity:.999} to{ opacity:0; visibility:hidden; } }
 body.op-lock{ overflow:hidden; }
 
 /* 2回目以降:オープニングを飛ばして本編から */
@@ -129,9 +149,9 @@ html.no-op body.op-lock{ overflow:visible; }
 .hero-copy .poem{ padding-top:2.2em; }
 
 .hero-load{ opacity:0; animation:heroin 1.6s ease forwards; }
-.hero-load.d1{ animation-delay:3.9s; }
-.hero-load.d2{ animation-delay:4.25s; }
-.hero-load.d3{ animation-delay:4.6s; }
+.hero-load.d1{ animation-delay:3.48s; }
+.hero-load.d2{ animation-delay:3.8s; }
+.hero-load.d3{ animation-delay:4.12s; }
 @keyframes heroin{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
 
 .scroll-cue{
@@ -1000,6 +1020,9 @@ section[id], div[id]{ scroll-margin-top:92px; }
 
 <!-- ============ オープニング ============ -->
 <div id="opening">
+  <div class="op-plane"></div>
+  <div class="op-plane op-mid"></div>
+  <div class="op-plane op-near"></div>
   <div class="op-light"></div>
   <div class="op-mist"></div>
   <div class="op-logo">
@@ -2166,17 +2189,19 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   empty.style.display = alive ? "none" : "";
 })();
 
-/* 森の奥へ進むオープニング。奥行きごとに描画し、カメラとの距離で投影倍率を変える。 */
+/* 初回のみ、森とロゴの描画準備を待って一斉に再生する。 */
 (function(){
   const op = document.getElementById("opening");
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const skip = op.querySelector(".op-skip");
+  let timeout;
   function key(e){
     if(e.key === "Escape") finish(true);
     if(e.key === "Tab"){ e.preventDefault(); skip.focus(); }
   }
   function finish(early){
+    clearTimeout(timeout);
     if(early) root.classList.add("no-op");
     document.body.classList.remove("op-lock");
     document.removeEventListener("keydown",key);
@@ -2186,130 +2211,28 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   skip.onclick = ()=>finish(true);
   document.addEventListener("keydown",key);
   op.addEventListener("animationend",e=>{ if(e.animationName==="openOut") finish(false); });
-  setTimeout(()=>{ if(op.isConnected) finish(true); },4900);
-
-  const light = op.querySelector(".op-light");
-  const W = Math.min(1440,Math.round(innerWidth*Math.min(devicePixelRatio,2)));
-  const H = Math.min(1280,Math.round(innerHeight*Math.min(devicePixelRatio,2)));
-  let seed = 1597;
-  const rand = ()=> (seed = seed * 16807 % 2147483647) / 2147483647;
-  function layer(distance){
-    const canvas = document.createElement("canvas");
-    canvas.width=W; canvas.height=H;
-    canvas.setAttribute("aria-hidden","true");
-    op.insertBefore(canvas,light);
-    const frames = Array.from({length:41},(_,i)=>{
-      const t = i/40;
-      const travel = t*t*(3-2*t);
-      return {transform:"scale(" + distance/(distance-travel) + ")"};
-    });
-    canvas.animate(frames,{duration:3800,fill:"forwards"});
-    return canvas.getContext("2d");
-  }
-  function leaf(c,x,y,r,color){
-    c.fillStyle=color;
-    c.beginPath();
-    c.ellipse(x,y,r,r*.38,rand()*1.8-.9,0,Math.PI*2);
-    c.fill();
-  }
-  // 遠景は霞んだ青緑、手前には逆光を受けた幹と葉を重ねる。
-  function grove(depth,count,ground,size,bark,foliage){
-    const c = layer(depth);
-    if(!c) return;
-    const unit = Math.min(W,H);
-    for(let n=0;n<count;n++){
-      const side=n%2 ? 1 : -1;
-      const fraction = (Math.floor(n/2)+.3+rand()*.55)/(count/2);
-      const gap = size > .04 ? .23 : size > .02 ? .12 : .025;
-      const x=W*(.5+side*(gap+fraction*(.52-gap)));
-      const y=H*(ground+.08*rand());
-      const r=unit*size*(.5+rand()*.78);
-      const sway=(rand()-.5)*.12*H;
-      c.save();
-      c.translate(x,y);
-      c.transform(side,0,sway/H,1,0,0);
-      // 根元から梢までの樹皮と、中心の光を受ける細い縁。
-      const g=c.createLinearGradient(-r,0,r,0);
-      g.addColorStop(0,"#e6ce80"); g.addColorStop(.16,bark[0]); g.addColorStop(.65,bark[1]); g.addColorStop(1,bark[0]);
-      c.beginPath(); c.moveTo(-2*r,0);
-      c.bezierCurveTo(-r,-r*.55,-r,-r*2,-r*.87,-H*.32);
-      c.lineTo(-r*.58,-H*1.2); c.lineTo(.72*r,-H*1.2);
-      c.bezierCurveTo(.56*r,-H*.6,r,-r*.85,2*r,0);
-      c.closePath(); c.fillStyle=g; c.fill();
-      c.save(); c.clip();
-      for(let k=0;k<100;k++){
-        c.fillStyle=k%3 ? "#1e271d24" : "#fff5c022";
-        c.fillRect((rand()*2-1)*r,-rand()*H,rand()*r*.08+.3,H*rand()*.24);
+  // 画像の取得に時間がかかる場合も本編を待たせ続けない。
+  timeout = setTimeout(()=>finish(true),2200);
+  Promise.all([forestImage.decode(),op.querySelector("img").decode()]).then(()=>{
+    if(!op.isConnected) return;
+    op.style.setProperty("--forest",'url("' + forestImage.src + '")');
+    // 初回の画像転送が重い端末でも、連続して描画できる状態から動かす。
+    let previous = 0, steady = 0;
+    const deadline = performance.now() + 650;
+    function ready(time){
+      if(!op.isConnected) return;
+      steady = previous && time-previous < 38 ? steady+1 : 0;
+      previous = time;
+      if(steady < 3 && time < deadline){
+        requestAnimationFrame(ready);
+        return;
       }
-      c.restore();
-      for(let b=0;b<10;b++){
-        const start=-y+H*(.51*rand()-.06);
-        const dx=(rand()>.5?1:-1)*unit*(.04+rand()*.21);
-        const rise=unit*(.025+rand()*.13);
-        c.strokeStyle=bark[1]; c.lineWidth=Math.max(.6,r*.12);
-        c.beginPath(); c.moveTo(0,start);
-        c.quadraticCurveTo(dx*.36,start-rise*.88,dx,start-rise); c.stroke();
-        for(let m=0;m<5;m++){
-          const u=.35+rand()*.7;
-          const bx=dx*u, by=start-rise*u*(2-u);
-          for(let k=0;k<14;k++){
-            const a=rand()*6.28, radius=rand()*unit*.068;
-            leaf(c,bx+Math.cos(a)*radius,by+Math.sin(a)*radius*.5,
-              unit*(.002+rand()*.011),foliage[Math.floor(rand()*foliage.length)]);
-          }
-        }
-      }
-      c.restore();
-      // 林床の苔と下草
-      for(let k=0;k<330;k++){
-        const u=rand()*2-1;
-        leaf(c,x+u*unit*.19,y+(rand()-.45)*unit*.09+u*u*unit*.025,
-          (.003+rand()*.018)*unit,foliage[Math.floor(rand()*foliage.length)]);
-      }
+      clearTimeout(timeout);
+      root.classList.add("op-playing");
+      timeout = setTimeout(()=>finish(true),5000);
     }
-  }
-  // 消失点へ細くなる小径。遠いところほど木漏れ日の粒も小さくする。
-  const floor = layer(1.82);
-  if(!floor) return;
-  const path = floor.createLinearGradient(0,H*.51,0,H);
-  path.addColorStop(0,"#efe1ac"); path.addColorStop(.55,"#afa275"); path.addColorStop(1,"#726542");
-  floor.fillStyle=path;
-  floor.beginPath(); floor.moveTo(.5*W,.51*H);
-  floor.bezierCurveTo(.47*W,.74*H,.55*W,.76*H,.22*W,H);
-  floor.lineTo(.71*W,H);
-  floor.bezierCurveTo(.59*W,.8*H,.56*W,.76*H,.5*W,.51*H);
-  floor.fill();
-  for(let i=0;i<3500;i++){
-    const t=rand(), x=rand()*W, y=(.53+.47*t)*H;
-    const bright=Math.sin(x*.029+y*.09)+Math.sin(y*.2-x*.008)>1;
-    floor.fillStyle=bright ? "#fff2a741" : i%2 ? "#212c2329" : "#f8e59921";
-    floor.beginPath();
-    floor.ellipse(x,y,(.002+.032*t*rand())*W,1+rand()*t*.006*H,-.06,0,Math.PI*2);
-    floor.fill();
-  }
-  grove(9,34,.53,.008,["#c3c19e","#9da68c"],["#abb489","#bdc399","#d0ca97"]);
-  grove(4,18,.59,.016,["#98a17c","#627361"],["#768b60","#8a9e69","#b5ba70","#637b57"]);
-  grove(2.1,10,.69,.029,["#716d48","#384d40"],["#486242","#748640","#375942","#99a751"]);
-  grove(1.32,6,.86,.061,["#494937","#192d29"],["#183b32","#385838","#597338","#243c2c"]);
-  const sun = layer(2.8);
-  if(!sun) return;
-  sun.globalCompositeOperation="lighter";
-  for(let i=0;i<24;i++){
-    const x=W*(.49+rand()*.2), spread=W*(.005+.09*rand());
-    const ray=sun.createLinearGradient(x,0,x,H*.95);
-    ray.addColorStop(0,"#fffacd00"); ray.addColorStop(.38,"#fff5bd17"); ray.addColorStop(1,"#fff5bd00");
-    sun.fillStyle=ray;
-    sun.beginPath(); sun.moveTo(x,0); sun.lineTo(x+spread*.18,0);
-    sun.lineTo(x-W*.34+spread,H); sun.lineTo(x-W*.34,H); sun.fill();
-  }
-  const dust = layer(1.65);
-  if(!dust) return;
-  dust.canvas.animate([{translate:"0 0"},{translate:"1.5% -7%"}],{duration:4000,fill:"forwards"});
-  dust.shadowBlur=8; dust.shadowColor="#ffe280";
-  for(let i=0;i<80;i++){
-    dust.fillStyle="rgba(255,239,163," + (.26+.7*rand()) + ")";
-    dust.beginPath(); dust.arc(rand()*W,rand()*H,.6+rand()*1.8,0,Math.PI*2); dust.fill();
-  }
+    requestAnimationFrame(ready);
+  }).catch(()=>finish(true));
 })();
 
 /* スクロール出現 */
