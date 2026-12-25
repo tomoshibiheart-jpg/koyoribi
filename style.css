@@ -71,6 +71,7 @@ h1,h2,h3{ font-weight:600; letter-spacing:.14em; }
 
 /* ---------- レイアウト ---------- */
 .wrap{ max-width:960px; margin:0 auto; padding:0 clamp(1.4rem, 5vw, 3rem); }
+.mv-body p{ text-align:center; text-wrap:balance; }
 .wrap-narrow{ max-width:720px; margin:0 auto; padding:0 clamp(1.4rem, 5vw, 3rem); }
 
 section{ padding:clamp(5.5rem, 11vw, 9rem) 0; }
@@ -454,7 +455,7 @@ body.dw-open header.site{ background:none; backdrop-filter:none; box-shadow:none
   background:currentColor; mask:var(--symbol) center/contain no-repeat;
   vertical-align:middle; flex:none;
 }
-.arrow{ --symbol:url(lucide/arrow-right.svg); }
+.arrow{ --symbol:url(arrow-right.svg); }
 .trail{
   display:flex; align-items:center; min-width:0; margin:0 1rem;
   font-size:.79rem; white-space:nowrap; color:var(--sumi-soft);
@@ -462,8 +463,8 @@ body.dw-open header.site{ background:none; backdrop-filter:none; box-shadow:none
 .trail[hidden], .dw-open .trail{ visibility:hidden; }
 .trail a{ display:flex; align-items:center; min-height:36px; transition:color .3s; }
 .trail a:hover{ color:var(--kin-deep); }
-.trail a::after{ --symbol:url(lucide/chevron-right.svg); margin:0 .65em; color:var(--kin); }
-.home-link::before{ --symbol:url(lucide/house.svg); margin-right:.4em; }
+.trail a::after{ --symbol:url(chevron-right.svg); margin:0 .65em; color:var(--kin); }
+.home-link::before{ --symbol:url(house.svg); margin-right:.4em; }
 .trail span{ overflow:hidden; text-overflow:ellipsis; }
 .head-right, header.site .brand{ flex:none; }
 header.site.scrolled{ background:rgba(249,246,239,.95); }

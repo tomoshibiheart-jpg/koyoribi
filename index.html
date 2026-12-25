@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="logo-mark.png">
-<link rel="stylesheet" href="style.css?v=20261225">
+<link rel="stylesheet" href="style.css?v=20261225-2">
 <script>
 /* オープニングは「このサイトを開いた最初の1回」だけ。
    想いページやレポートから戻ってきたときは再生しません。
@@ -245,10 +245,12 @@ html.no-op .scroll-cue{ opacity:1; animation:none; }
 
 /* ============ 集いの風景 ============ */
 
-.snaps{ padding-top:3rem; text-align:center; --frame:min(76vw,680px); }
+.snaps{ padding-top:3rem; text-align:center; --frame:calc((min(100vw,820px) - 2 * clamp(1.4rem,5vw,3rem) - var(--gap)) / 2);
+  --gap:clamp(.5rem,1.4vw,.8rem); }
+@media(max-width:700px){ .snaps{ --gap:.45rem; } }
 .snaps h2{ font-size:1.25rem; letter-spacing:.26em; font-weight:500; margin-bottom:1.5rem; }
 .snap-grid{
-  display:flex; gap:clamp(12px,2vw,30px); overflow-x:auto;
+  display:flex; gap:var(--gap); overflow-x:auto;
   scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;
   padding:6px calc((100% - var(--frame))/2);
 }
@@ -261,7 +263,7 @@ html.no-op .scroll-cue{ opacity:1; animation:none; }
 .snap img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; transition:transform .8s; }
 .snap:hover img{ transform:scale(1.045); }
 .snap::after{
-  --symbol:url(lucide/zoom-in.svg); position:absolute; bottom:1rem; right:1rem;
+  --symbol:url(zoom-in.svg); position:absolute; bottom:1rem; right:1rem;
   width:22px; height:22px; color:white; opacity:0; transition:opacity .4s;
 }
 .snap::before{
@@ -277,8 +279,8 @@ html.no-op .scroll-cue{ opacity:1; animation:none; }
   font-size:1rem; transition:background .3s,color .3s,transform .3s;
 }
 .photo-btn:hover{ color:var(--washi); background:var(--kin-deep); transform:scale(1.07); }
-.photo-btn[data-step="-1"]{ --symbol:url(lucide/arrow-left.svg); }
-.photo-btn[data-step="1"]{ --symbol:url(lucide/arrow-right.svg); }
+.photo-btn[data-step="-1"]{ --symbol:url(arrow-left.svg); }
+.photo-btn[data-step="1"]{ --symbol:url(arrow-right.svg); }
 .photo-count{ font:1rem var(--latin); letter-spacing:.12em; min-width:5em; text-align:center; }
 .photo-caption{ font-size:.85rem; margin:1rem auto 0; padding:0 1rem; }
 .lightbox{
@@ -290,9 +292,9 @@ html.no-op .scroll-cue{ opacity:1; animation:none; }
 .lightbox::backdrop{ background:rgba(32,29,24,.93); backdrop-filter:blur(8px); }
 .lb-img{ max-height:calc(100dvh - 15rem); object-fit:contain; min-height:0; }
 .lightbox .photo-btn{ border-color:#fff6; }
-.lb-close{ position:absolute; top:1rem; right:1rem; --symbol:url(lucide/x.svg); }
+.lb-close{ position:absolute; top:1rem; right:1rem; --symbol:url(x.svg); }
 body:has(.lightbox[open]){ overflow:hidden; }
-.perk .note::before{ --symbol:url(lucide/info.svg); margin-right:.5rem; color:var(--kin-deep); }
+.perk .note::before{ --symbol:url(info.svg); margin-right:.5rem; color:var(--kin-deep); }
 @media(prefers-reduced-motion:no-preference){
   .lightbox[open]::backdrop{ animation:fade-photo .35s; }
   @keyframes fade-photo{ from{ opacity:0; } }
