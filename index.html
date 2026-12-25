@@ -31,81 +31,44 @@
 
 /* ============ オープニング(木々が寄り添い、木漏れ日が生まれる) ============ */
 #opening{
-  position:fixed; inset:0; z-index:100;
-  width:100%; height:100%;
-  background:var(--washi);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  animation:openOut 1s ease 3.5s forwards;
+  position:fixed; inset:0; z-index:200; overflow:hidden; isolation:isolate;
+  background:linear-gradient(#76866d,#fcf2c9 48%,#aca96e 64%,#394c39);
+  animation:openOut .72s ease 3.85s forwards;
 }
-#opening .op-inner{
-  width:100%; max-width:560px;
-  text-align:center;
-  padding:0 1.4rem;
+#opening canvas, .op-mist, .op-light{ position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+.op-light{
+  background:radial-gradient(ellipse at 50% 44%,#fffae2 0%,#ffedac88 15%,transparent 53%);
+  mix-blend-mode:screen;
 }
-#opening .op-scene{
-  width:100%;
-  opacity:0;
-  animation:opFade 1s ease .15s forwards;
+.op-mist{
+  background:radial-gradient(ellipse at center,#fffcf2 12%,#fbf7ebee 42%,#f9f6ef77 93%);
+  animation:mist 3.7s ease both;
 }
-#opening .op-scene svg{ display:block; width:100%; height:auto; overflow:visible; }
-
-/* 木 */
-#opening .op-trunk, #opening .op-branch{
-  fill:none; stroke:#8C7A63; stroke-linecap:round;
+@keyframes mist{ 0%,22%{opacity:0} 75%{opacity:.88} 100%{opacity:1} }
+.op-logo{
+  position:absolute; inset:0; margin:auto; width:min(82vw,57vh,470px); mix-blend-mode:multiply; height:max-content;
+  text-align:center; animation:approach 3.75s both;
 }
-#opening .op-trunk{ stroke-width:5; }
-#opening .op-branch{ stroke-width:2.6; }
-#opening .op-leaf{ opacity:.92; }
-#opening .op-leaf.a{ fill:#9DB587; }
-#opening .op-leaf.b{ fill:#B7CBA2; }
-#opening .op-leaf.c{ fill:#879F74; }
-#opening .op-ground{ fill:none; stroke:var(--line); stroke-width:1.4; stroke-linecap:round; }
-
-#opening .op-tree{ transform-box:fill-box; transform-origin:50% 100%; }
-#opening .op-l{ transform:translateX(-86px) rotate(-7deg); animation:opLeanL 2s cubic-bezier(.3,.85,.3,1) .25s forwards; }
-#opening .op-r{ transform:translateX(86px)  rotate(7deg);  animation:opLeanR 2s cubic-bezier(.3,.85,.3,1) .25s forwards; }
-@keyframes opLeanL{ to{ transform:translateX(0) rotate(0deg); } }
-@keyframes opLeanR{ to{ transform:translateX(0) rotate(0deg); } }
-
-/* 木漏れ日 */
-#opening .op-light{ opacity:0; animation:opFade 1.3s ease 1.4s forwards; }
-#opening .op-glow{ transform-origin:50% 40%; animation:opBloom 2.4s ease 1.4s forwards; }
-@keyframes opBloom{ from{ transform:scale(.55); } to{ transform:scale(1); } }
-#opening .op-rays{ opacity:0; animation:opRay 1.8s ease 1.75s forwards; }
-@keyframes opRay{ to{ opacity:1; } }
-
-/* ひかりの粒 */
-#opening .op-dot{ fill:#E3CE8C; opacity:0; }
-#opening .op-dot:nth-of-type(1){ animation:opDot 2.6s ease 2.0s infinite; }
-#opening .op-dot:nth-of-type(2){ animation:opDot 2.6s ease 2.4s infinite; }
-#opening .op-dot:nth-of-type(3){ animation:opDot 2.6s ease 2.8s infinite; }
-@keyframes opDot{
-  0%{ opacity:0; transform:translateY(-6px); }
-  40%{ opacity:.9; }
-  100%{ opacity:0; transform:translateY(22px); }
+.op-logo img{ width:100%; height:auto; }
+@keyframes approach{
+  0%,17%{ transform:scale(.14); opacity:0; filter:blur(6px); }
+  38%{ transform:scale(.28); opacity:.65; filter:blur(1px); }
+  65%{ transform:scale(.83); opacity:1; filter:none; }
+  100%{ transform:scale(1); opacity:1; filter:none; }
 }
-
-#opening .op-logo{
-  width:clamp(160px, 36vw, 230px);
-  margin:1.6rem auto 0;
-  opacity:0;
-  animation:opRise 1.2s cubic-bezier(.25,.8,.3,1) 2s forwards;
+.op-word{
+  position:absolute; width:100vw; left:50%; transform:translateX(-50%);
+  margin-top:0; font-size:clamp(.68rem,3vw,.86rem);
+  letter-spacing:.18em; color:var(--sumi-soft); animation:opText .9s 2.45s backwards;
 }
-#opening .op-logo img{ display:block; width:100%; height:auto; }
-#opening .op-word{
-  margin-top:1rem;
-  font-size:.8rem;
-  letter-spacing:.3em; text-indent:.3em;
-  color:var(--sumi-soft);
-  opacity:0;
-  animation:opFade 1.1s ease 2.5s forwards;
+@keyframes opText{ from{opacity:0; translate:0 9px;} }
+.op-skip{
+  position:absolute; bottom:max(1.4rem,env(safe-area-inset-bottom)); right:5%;
+  background:#faf7eddb; color:var(--sumi); border:1px solid #fff8; border-radius:24px;
+  font:inherit; font-size:.75rem; letter-spacing:.16em; padding:.55rem 1.15rem; cursor:pointer;
 }
-@keyframes opFade{ to{ opacity:1; } }
-@keyframes opRise{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+.op-skip:hover{ background:var(--washi); }
 @keyframes openOut{ to{ opacity:0; visibility:hidden; } }
-
 body.op-lock{ overflow:hidden; }
 
 /* 2回目以降:オープニングを飛ばして本編から */
@@ -577,83 +540,26 @@ body:has(.lightbox[open]){ overflow:hidden; }
 }
 
 /* ============ メンバー紹介 ============ */
-.mb-stage{
-  --mb-w: clamp(250px, 78vw, 312px);
-  max-width:min(100%, 780px);
-  margin:0 auto;
-}
-.mb-rail{
-  display:flex; align-items:stretch;
-  gap:clamp(.9rem, 3vw, 1.5rem);
-  overflow-x:auto; overflow-y:hidden;
-  scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none; -ms-overflow-style:none;
-  padding:clamp(1.4rem,4vw,2rem) calc(50% - var(--mb-w)/2) clamp(3.2rem,7vw,4.2rem);
-}
-.mb-rail::-webkit-scrollbar{ display:none; }
-.mb-rail:focus-visible{ outline:1px solid var(--kin); outline-offset:6px; border-radius:24px; }
 
-.mb-slide{
-  flex:0 0 var(--mb-w); width:var(--mb-w);
-  scroll-snap-align:center;
-  border-radius:20px;
-  background:#FDFBF7;
-  border:1px solid var(--line);
-  box-shadow:0 24px 44px -30px rgba(51,48,42,.55), 0 3px 10px -5px rgba(51,48,42,.10);
-  transform:scale(.9); opacity:.5;
-  /* 拡大と明るさは指の動きに合わせてJSが毎フレーム更新するため、
-     ここにトランジションを掛けない（掛けると反応が遅れて見える） */
-  transition:box-shadow .28s var(--ease);
-  will-change:transform, opacity;
+#members, .mb-modal{ --ease:cubic-bezier(.25,.8,.3,1); }
+.mb-grid{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:1000px; margin:auto; padding:0 clamp(.6rem,4vw,2rem);
+  gap:clamp(.6rem,2.6vw,1.8rem);
 }
-.mb-slide.is-active{
-  transform:none; opacity:1;
-  box-shadow:0 34px 60px -28px rgba(51,48,42,.6), 0 5px 16px -8px rgba(51,48,42,.14);
+.mb-card:last-child:nth-child(3n+1){ grid-column:2; }
+.mb-card{
+  border:1px solid var(--line); background:#fff9; border-radius:8px;
+  transition:opacity .85s, transform .85s, box-shadow .4s, border-color .4s;
 }
-
-/* 表紙 */
-.mb-cover{
-  display:flex; flex-direction:column; align-items:stretch;
-  padding:0; overflow:hidden; text-align:center;
+.mb-card:is(:hover,:focus-visible){
+  border-color:var(--kin); box-shadow:0 16px 35px -22px #5b462855;
 }
-.mb-cover-main{
-  flex:1 1 auto;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:clamp(2rem,5vw,2.4rem) clamp(1.3rem,4vw,1.7rem);
-  background:linear-gradient(158deg, var(--washi-deep), #F6EFDE);
-}
-.mb-cover img{ width:clamp(30px,8vw,38px); height:auto; opacity:.9; }
-.mb-cover-en{
-  display:block; margin-top:.9rem;
-  font-family:var(--latin); font-size:.66rem;
-  letter-spacing:.42em; text-indent:.42em; color:var(--kin);
-  text-transform:uppercase;
-}
-.mb-cover h3{
-  margin-top:.7rem;
-  font-size:clamp(1.08rem,3.2vw,1.26rem); letter-spacing:.16em; color:var(--kin-deep);
-}
-.mb-cover p{
-  margin-top:.75rem; font-size:.78rem; line-height:1.95; color:var(--sumi-soft);
-}
-.mb-cover .mb-more{
-  display:flex; align-items:center; justify-content:center; gap:.55rem;
-  cursor:pointer; border:0; border-top:1px solid var(--line);
-  font:inherit; font-size:.76rem; letter-spacing:.14em;
-  width:100%;
-}
-.mb-cover .mb-more i{
-  width:14px; height:1px; background:var(--kin); position:relative; display:block;
-  animation:mb-swipe 1.9s var(--ease) infinite;
-}
-.mb-cover .mb-more i::after{
-  content:""; position:absolute; right:0; top:-2.5px;
-  width:6px; height:6px; border-top:1px solid var(--kin); border-right:1px solid var(--kin);
-  transform:rotate(45deg);
-}
-@keyframes mb-swipe{ 0%,100%{ transform:translateX(0); opacity:.5 } 50%{ transform:translateX(5px); opacity:1 } }
-
+.mb-card:focus-visible{ outline:2px solid var(--kin); outline-offset:3px; }
+.mb-card img{ transition:transform .7s; }
+.mb-card:is(:hover,:focus-visible) img{ transform:scale(1.07); }
+.mb-grid .mb-card:nth-child(3n+2){ transition-delay:.08s; }
+.mb-grid .mb-card:nth-child(3n){ transition-delay:.16s; }
 /* メンバーカード */
 .mb-card{
   display:flex; flex-direction:column; align-items:stretch;
@@ -693,11 +599,6 @@ body:has(.lightbox[open]){ overflow:hidden; }
   overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
 
-/* 操作 */
-.mb-nav{
-  display:flex; align-items:center; justify-content:center;
-  gap:clamp(.9rem,3vw,1.5rem); margin-top:-.6rem;
-}
 .mb-arrow{
   width:40px; height:40px; flex:0 0 auto; padding:0; cursor:pointer;
   border:1px solid var(--line); border-radius:50%; background:transparent;
@@ -715,14 +616,6 @@ body:has(.lightbox[open]){ overflow:hidden; }
 .mb-arrow[data-dlg="-1"]::before{ transform:translateX(2px) rotate(-135deg); }
 .mb-arrow:disabled{ opacity:.25; cursor:default; }
 .mb-arrow:disabled:hover{ background:transparent; border-color:var(--line); }
-.mb-dots{ display:flex; align-items:center; gap:.5rem; }
-.mb-dot{
-  width:7px; height:7px; padding:0; border:0; border-radius:50%; cursor:pointer;
-  background:var(--kin-pale); opacity:.45;
-  transition:opacity .35s var(--ease), transform .35s var(--ease), background .35s var(--ease);
-}
-.mb-dot.is-on{ opacity:1; background:var(--kin); transform:scale(1.3); }
-
 /* フォーカス表示 */
 .mb-modal{
   position:fixed; inset:0; z-index:92;
@@ -779,19 +672,15 @@ body:has(.lightbox[open]){ overflow:hidden; }
 body.mb-open{ overflow:hidden; }
 body.mb-open header.site{ opacity:0; pointer-events:none; transition:opacity .25s; }
 
-@media (min-width:701px){
-  .mb-rail{
-    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 21%, #000 79%, transparent 100%);
-            mask-image:linear-gradient(90deg, transparent 0, #000 21%, #000 79%, transparent 100%);
-  }
-}
-@media (max-width:700px){
-  .mb-nav{ gap:1rem; }
+@media (max-width:800px){
+  .mb-grid{ gap:clamp(6px,1.8vw,14px); padding:0 3vw; }
+  .mb-card .mb-card-main{ padding:4vw .2rem 3vw; justify-content:flex-start; }
+  .mb-card .mb-face{ width:clamp(72px,22vw,132px); max-width:95%; }
+  .mb-card .mb-role{ display:none; }
+  .mb-card .mb-kana{ margin-top:.85rem; font-size:clamp(.54rem,2.45vw,.68rem); letter-spacing:0; }
+  .mb-card .mb-name{ font-size:clamp(.78rem,3.5vw,1.04rem); letter-spacing:.02em; }
+  .mb-card .mb-more{ padding:.62rem 0; font-size:.68rem; letter-spacing:.06em; }
   .mb-text{ font-size:.85rem; line-height:2.2; }
-}
-@media (prefers-reduced-motion: reduce){
-  .mb-slide, .mb-modal, .mb-dialog, .mb-dot{ transition:none; }
-  .mb-cover .btn-mini i{ animation:none; }
 }
 
 /* ============ 会員ができること ============ */
@@ -1110,65 +999,14 @@ section[id], div[id]{ scroll-margin-top:92px; }
 <body class="op-lock" id="top">
 
 <!-- ============ オープニング ============ -->
-<div id="opening" aria-hidden="true">
-  <div class="op-inner">
-    <div class="op-scene">
-      <svg viewBox="0 0 440 290" role="presentation" focusable="false">
-        <defs>
-          <radialGradient id="opGlowG" cx="50%" cy="40%" r="50%">
-            <stop offset="0%"   stop-color="#FBF1CF" stop-opacity=".95"/>
-            <stop offset="42%"  stop-color="#EBDCA8" stop-opacity=".48"/>
-            <stop offset="100%" stop-color="#EBDCA8" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="opRayG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stop-color="#F2E3B2" stop-opacity="0"/>
-            <stop offset="28%"  stop-color="#F2E3B2" stop-opacity=".5"/>
-            <stop offset="100%" stop-color="#F2E3B2" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-
-        <!-- 木漏れ日 -->
-        <g class="op-light">
-          <ellipse class="op-glow" cx="220" cy="152" rx="104" ry="92" fill="url(#opGlowG)"/>
-          <g class="op-rays">
-            <path d="M220 112 L198 252 L213 252 Z" fill="url(#opRayG)"/>
-            <path d="M220 112 L227 252 L245 250 Z" fill="url(#opRayG)"/>
-            <path d="M220 112 L168 246 L188 252 Z" fill="url(#opRayG)"/>
-            <path d="M220 112 L256 252 L276 242 Z" fill="url(#opRayG)"/>
-          </g>
-          <circle class="op-dot" cx="202" cy="186" r="3"/>
-          <circle class="op-dot" cx="236" cy="166" r="2.4"/>
-          <circle class="op-dot" cx="219" cy="210" r="2.1"/>
-        </g>
-
-        <!-- 左の木 -->
-        <g class="op-tree op-l">
-          <path class="op-trunk"  d="M156 252 C156 206 154 180 148 156"/>
-          <path class="op-branch" d="M154 196 C143 187 133 182 122 180"/>
-          <path class="op-branch" d="M151 176 C162 168 172 164 182 162"/>
-          <ellipse class="op-leaf c" cx="112" cy="124" rx="31" ry="26"/>
-          <ellipse class="op-leaf a" cx="142" cy="142" rx="47" ry="39"/>
-          <ellipse class="op-leaf b" cx="172" cy="114" rx="36" ry="30"/>
-        </g>
-
-        <!-- 右の木 -->
-        <g class="op-tree op-r">
-          <path class="op-trunk"  d="M284 252 C284 206 286 180 292 156"/>
-          <path class="op-branch" d="M286 196 C297 187 307 182 318 180"/>
-          <path class="op-branch" d="M289 176 C278 168 268 164 258 162"/>
-          <ellipse class="op-leaf c" cx="328" cy="124" rx="31" ry="26"/>
-          <ellipse class="op-leaf a" cx="298" cy="142" rx="47" ry="39"/>
-          <ellipse class="op-leaf b" cx="268" cy="114" rx="36" ry="30"/>
-        </g>
-
-        <path class="op-ground" d="M70 252 Q220 242 370 252"/>
-      </svg>
-    </div>
-    <div class="op-logo">
-      <img src="logo-full-jp.png" alt="こよりび KOYORIBI">
-    </div>
+<div id="opening">
+  <div class="op-light"></div>
+  <div class="op-mist"></div>
+  <div class="op-logo">
+    <img src="opening-logo.jpg" width="1448" height="1086" fetchpriority="high" alt="こよりび KOYORIBI">
     <p class="op-word">木々が寄り添うことで、生まれる光がある。</p>
   </div>
+  <button class="op-skip" type="button">スキップ <span class="arrow" aria-hidden="true"></span></button>
 </div>
 
 <header class="site" id="siteHeader">
@@ -1470,7 +1308,6 @@ section[id], div[id]{ scroll-margin-top:92px; }
        丸く表示されるので、四隅は切り落とされます。
      ・肩書きがない方は <span class="mb-role"> の行ごと消してください。
      ・紹介文は <span> 1つが1段落です。拡大表示で全文が読まれます。
-     ・ドット（丸いインジケーター）と矢印は自動で増えるので、触る必要はありません。
 -->
 <section id="members">
   <div class="wrap">
@@ -1481,22 +1318,9 @@ section[id], div[id]{ scroll-margin-top:92px; }
     </div>
   </div>
 
-  <div class="mb-stage reveal">
-    <div class="mb-rail" id="mbRail" tabindex="0" role="group" aria-label="チームメンバー紹介。横にスワイプ、または左右キーで切り替えできます。">
-
-      <!-- 表紙 -->
-      <div class="mb-slide mb-cover">
-        <div class="mb-cover-main">
-          <img src="logo-mark.png" alt="" width="40" height="40">
-          <span class="mb-cover-en">Members</span>
-          <h3>メンバー紹介</h3>
-          <p>こよりびを運営している<br>メンバーをご紹介します。</p>
-        </div>
-        <button class="mb-more" type="button" id="mbStart">めくる<i aria-hidden="true"></i></button>
-      </div>
-
+  <div class="mb-grid">
       <!-- 01 藤田 括 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-fujita.jpg" alt="藤田 括" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Executive Director</span>
@@ -1504,7 +1328,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">藤田 括</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>サントリーを退職後、株式会社燈心を創業。</span>
           <span>何もない自分を支えてくれた人や場所への大きな恩返しを原動力としている。すべての仕事の中心に「ヒト」を置き、心に燈を灯す瞬間を作っている。</span>
           <span>こよりびでは、想いを広げる役割を担当。</span>
@@ -1512,7 +1336,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
       </button>
 
       <!-- 02 武内 仁志 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-takeuchi.jpg" alt="武内 仁志" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Executive Director</span>
@@ -1520,7 +1344,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">武内 仁志</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>飲料メーカーに勤めながら、こよりびの共同代表として活動している。</span>
           <span>バリ島でお金では測れない現地の生き方に触れたことを原点に、今までの自分が社会の基準に沿って生きていたのだと痛感した。</span>
           <span>また、それが構造的な問題である危機感を持ったことから、次世代がありのままを思い出し心の声に従って明日を歩める社会にしたいというビジョンを持つようになった。</span>
@@ -1529,7 +1353,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
       </button>
 
       <!-- 03 安藤 はるか -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-ando.jpg" alt="安藤 はるか" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Executive Director</span>
@@ -1537,7 +1361,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">安藤 はるか</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>海外大学に在学中。こよりび共同代表の二人との出会いをきっかけに、その想いに共感し、学生の立場から運営に携わっている。</span>
           <span>初めて参加した「素敵会」では、今もつながる尊敬する社会人の方々と出会い、自分にはなかった考え方や価値観に触れ、世界や将来の選択肢が広がるような体験をし、感動した。</span>
           <span>その体験を原点に、今度は自らが場をつくる側として、新たな人や価値観との出会いを生み出し、自身が受け取った感動を次の誰かへ「継灯」していくことを目指している。</span>
@@ -1545,7 +1369,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
       </button>
 
       <!-- 04 鈴木 美晴 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-suzuki.jpg" alt="鈴木 美晴" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Creative Producer</span>
@@ -1553,14 +1377,14 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">鈴木 美晴</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>大学在学中。将来や自身の存在意義に悩み模索する中、フィリピン・セブ島で何にも代えられない人の温かさに触れたことをきっかけに人間としての本質的な幸せとは何かを見つめなおす。その後、共同代表のビジョンや想いに深く共感し加入。</span>
           <span>現在は誰もが夢を語れる社会を作りたいという想いを胸に、マガジン「my BE」の発信を中心に幅広く担当。</span>
         </span>
       </button>
 
       <!-- 05 池田 直紀 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-ikeda.jpg" alt="池田 直紀" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Team Catalyst</span>
@@ -1568,13 +1392,13 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">池田 直紀</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>小売業界に勤めながら、こよりびの一員として活動。イギリス留学でありのままの自分が愛される幸せを知り、自分の魅力に気づくきっかけを届けることで、自信を持てる人を一人でも増やしたいという想いで活動している。</span>
         </span>
       </button>
 
       <!-- 06 鴈 美心 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-gan.jpg" alt="鴈 美心" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Creative Producer</span>
@@ -1582,7 +1406,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">鴈 美心</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>大切にしているのは、「当たり前を当たり前だと思わないこと」と「人と人とのつながり」。</span>
           <span>自分が当たり前だと思っていることも、誰かにとってはそうではないかもしれない。さまざまな人と出会い、それぞれの考え方や生き方に触れることで、自分の世界も広がっていくと感じている。</span>
           <span>こよりびが大切にしている、人と人とのつながりや、そこから生まれる新しい気づきに共感し、メンバーになった。</span>
@@ -1591,7 +1415,7 @@ section[id], div[id]{ scroll-margin-top:92px; }
       </button>
 
       <!-- 07 谷畑 耀 -->
-      <button class="mb-slide mb-card" type="button">
+      <button class="mb-card reveal" aria-haspopup="dialog" type="button">
         <span class="mb-card-main">
           <span class="mb-face"><img src="ev/face-tanihata.jpg" alt="谷畑 耀" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="mb-role">Organization Designer</span>
@@ -1599,20 +1423,13 @@ section[id], div[id]{ scroll-margin-top:92px; }
           <span class="mb-name">谷畑 耀</span>
         </span>
         <span class="mb-more">詳しく見る</span>
-        <span class="mb-bio">
+        <span class="mb-bio" aria-hidden="true">
           <span>飲料メーカーでシステムエンジニアとして働く傍ら、共同代表の想いに共感し、こよりびの一員として活動。</span>
           <span>バリ島での人との出会いや、そこにあふれる笑顔をきっかけに、誰もが心躍る、ワクワクに満ちた世界をつくりたいと考えるように。</span>
           <span>現在は、こよりびの組織設計を担当し、一人ひとりが自分らしく挑戦し、つながり続けられる組織づくりに取り組んでいる。</span>
         </span>
       </button>
 
-    </div>
-  </div>
-
-  <div class="mb-nav reveal">
-    <button class="mb-arrow" type="button" data-dir="-1" aria-label="前のメンバー"></button>
-    <div class="mb-dots" id="mbDots"></div>
-    <button class="mb-arrow" type="button" data-dir="1" aria-label="次のメンバー"></button>
   </div>
 </section>
 
@@ -2219,109 +2036,11 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   });
 })();
 
-/* メンバー紹介（スワイプ＋フォーカス表示） */
+/* メンバー紹介 */
 (function(){
-  const rail = document.getElementById("mbRail");
+  const cards = [...document.querySelectorAll(".mb-grid .mb-card")];
   const modal = document.getElementById("mbModal");
-  if(!rail || !modal) return;
-
-  const slides = Array.prototype.slice.call(rail.children);
-  const cards  = slides.filter(s => s.classList.contains("mb-card"));
-  const dotsWrap = document.getElementById("mbDots");
-  const arrows = document.querySelectorAll('.mb-nav .mb-arrow');
-  let cur = 0, ticking = false, lastFocus = null, dlgIdx = 0;
-
-  /* --- ドットを枚数ぶん自動生成 --- */
-  slides.forEach(function(s, i){
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "mb-dot";
-    const nm = s.querySelector(".mb-name");
-    b.setAttribute("aria-label", (nm ? nm.textContent : "メンバー紹介") + "を表示");
-    b.addEventListener("click", function(){ go(i); });
-    dotsWrap.appendChild(b);
-  });
-  const dots = Array.prototype.slice.call(dotsWrap.children);
-
-  /* 画面上の実測で位置を出す。offsetLeft は基準となる親が状況で変わり、
-     PC表示では左右の余白ぶんズレるため使わない */
-  function midOf(el){
-    const b = el.getBoundingClientRect();
-    return b.left + b.width / 2;   /* 拡大は中心基準なので、中心の位置は変わらない */
-  }
-  function railMid(){
-    const b = rail.getBoundingClientRect();
-    return b.left + b.width / 2;
-  }
-  function go(i){
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    rail.scrollTo({ left: rail.scrollLeft + (midOf(slides[i]) - railMid()), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  }
-  const softMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function sync(){
-    const center = railMid();
-    const step = slides.length > 1
-      ? Math.abs(midOf(slides[1]) - midOf(slides[0]))
-      : rail.clientWidth;
-    let best = 0, bd = Infinity;
-    slides.forEach(function(s, i){
-      const d = Math.abs(midOf(s) - center);
-      /* 0 = 中央、1 = 隣。指を動かした分だけその場で見た目が変わる */
-      const t = step ? Math.min(1, d / step) : 1;
-      /* 指を動かし始めた瞬間から手応えが出るよう、立ち上がりを速める */
-      const e = Math.pow(t, 1.8);
-      s.style.opacity = (1 - 0.42 * e).toFixed(3);
-      s.style.transform = softMotion ? "none" : "scale(" + (1 - 0.1 * e).toFixed(4) + ")";
-      if(d < bd){ bd = d; best = i; }
-    });
-    cur = best;
-    slides.forEach(function(s, i){ s.classList.toggle("is-active", i === best); });
-    dots.forEach(function(d, i){ d.classList.toggle("is-on", i === best); });
-    arrows.forEach(function(a){
-      a.disabled = (a.dataset.dir === "-1") ? best === 0 : best === slides.length - 1;
-    });
-  }
-  let settle = 0;
-  function onScroll(){
-    if(!ticking){
-      ticking = true;
-      requestAnimationFrame(function(){ ticking = false; sync(); });
-    }
-    /* 最後の1回を取りこぼすと中途半端な明るさで止まるので、止まった直後に必ず合わせ直す */
-    clearTimeout(settle);
-    settle = setTimeout(sync, 90);
-  }
-  rail.addEventListener("scroll", onScroll, { passive:true });
-  rail.addEventListener("scrollend", sync);
-  rail.addEventListener("touchend", onScroll, { passive:true });
-  window.addEventListener("resize", sync);
-
-  arrows.forEach(function(a){
-    a.addEventListener("click", function(){ go(cur + Number(a.dataset.dir)); });
-  });
-  const start = document.getElementById("mbStart");
-  if(start) start.addEventListener("click", function(){ go(1); });
-
-  rail.addEventListener("keydown", function(e){
-    if(e.key === "ArrowRight"){ e.preventDefault(); go(cur + 1); }
-    if(e.key === "ArrowLeft"){ e.preventDefault(); go(cur - 1); }
-  });
-
-  /* --- セクションが見えたら顔写真を先読み（スワイプ時の表示遅れを防ぐ） --- */
-  if("IntersectionObserver" in window){
-    const pre = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting) return;
-        cards.forEach(function(c){
-          const im = new Image();
-          im.src = c.querySelector(".mb-face img").getAttribute("src");
-        });
-        pre.disconnect();
-      });
-    }, { rootMargin:"400px 0px" });
-    pre.observe(rail);
-  }
-
-  /* --- フォーカス表示 --- */
+  let dlgIdx, lastFocus;
   const dlg = {
     img:   document.getElementById("mbDlgImg"),
     role:  document.getElementById("mbDlgRole"),
@@ -2346,7 +2065,7 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     modal.querySelectorAll("[data-dlg]").forEach(function(b){
       b.disabled = (b.dataset.dlg === "-1") ? i === 0 : i === cards.length - 1;
     });
-    go(slides.indexOf(c));
+    modal.querySelector(".mb-dialog").scrollTop = 0;
   }
   function openDlg(i){
     lastFocus = cards[i];
@@ -2363,8 +2082,8 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     document.body.classList.remove("mb-open");
     setTimeout(function(){
       if(!modal.classList.contains("is-on")){ modal.hidden = true; dlg.img.src = ""; }
-      if(lastFocus) lastFocus.focus();
-    }, 380);
+      if(modal.hidden && lastFocus) lastFocus.focus({preventScroll:true});
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380);
   }
   cards.forEach(function(c, i){
     c.addEventListener("click", function(){ openDlg(i); });
@@ -2375,13 +2094,18 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
     b.addEventListener("click", function(){ fill(dlgIdx + Number(b.dataset.dlg)); });
   });
   document.addEventListener("keydown", function(e){
-    if(modal.hidden) return;
+    if(!modal.classList.contains("is-on")) return;
+    if(e.key === "Tab"){
+      const controls = [...modal.querySelectorAll("button:enabled")];
+      const index = controls.indexOf(document.activeElement);
+      e.preventDefault();
+      controls[(index + (e.shiftKey ? -1 : 1) + controls.length) % controls.length].focus();
+    }
     if(e.key === "Escape") closeDlg();
     if(e.key === "ArrowRight") fill(Math.min(cards.length - 1, dlgIdx + 1));
     if(e.key === "ArrowLeft")  fill(Math.max(0, dlgIdx - 1));
   });
 
-  sync();
 })();
 
 /* FAQ:外側の折りたたみ */
@@ -2442,18 +2166,150 @@ const LINE_URL      = "https://lin.ee/u3fz1Tz";
   empty.style.display = alive ? "none" : "";
 })();
 
-/* オープニング終了後にスクロールを解放 */
+/* 森の奥へ進むオープニング。奥行きごとに描画し、カメラとの距離で投影倍率を変える。 */
 (function(){
   const op = document.getElementById("opening");
-  const unlock = ()=> document.body.classList.remove("op-lock");
-  const skip = document.documentElement.classList.contains("no-op");
-  if(skip || matchMedia("(prefers-reduced-motion: reduce)").matches){
-    unlock();
-    if(op) op.style.display = "none";
-    return;
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const skip = op.querySelector(".op-skip");
+  function key(e){
+    if(e.key === "Escape") finish(true);
+    if(e.key === "Tab"){ e.preventDefault(); skip.focus(); }
   }
-  setTimeout(unlock, 4100);
-  setTimeout(()=>{ if(op) op.style.display = "none"; }, 4700);
+  function finish(early){
+    if(early) root.classList.add("no-op");
+    document.body.classList.remove("op-lock");
+    document.removeEventListener("keydown",key);
+    op.remove();
+  }
+  if(root.classList.contains("no-op") || reduce.matches) return finish(true);
+  skip.onclick = ()=>finish(true);
+  document.addEventListener("keydown",key);
+  op.addEventListener("animationend",e=>{ if(e.animationName==="openOut") finish(false); });
+  setTimeout(()=>{ if(op.isConnected) finish(true); },4900);
+
+  const light = op.querySelector(".op-light");
+  const W = Math.min(1440,Math.round(innerWidth*Math.min(devicePixelRatio,2)));
+  const H = Math.min(1280,Math.round(innerHeight*Math.min(devicePixelRatio,2)));
+  let seed = 1597;
+  const rand = ()=> (seed = seed * 16807 % 2147483647) / 2147483647;
+  function layer(distance){
+    const canvas = document.createElement("canvas");
+    canvas.width=W; canvas.height=H;
+    canvas.setAttribute("aria-hidden","true");
+    op.insertBefore(canvas,light);
+    const frames = Array.from({length:41},(_,i)=>{
+      const t = i/40;
+      const travel = t*t*(3-2*t);
+      return {transform:"scale(" + distance/(distance-travel) + ")"};
+    });
+    canvas.animate(frames,{duration:3800,fill:"forwards"});
+    return canvas.getContext("2d");
+  }
+  function leaf(c,x,y,r,color){
+    c.fillStyle=color;
+    c.beginPath();
+    c.ellipse(x,y,r,r*.38,rand()*1.8-.9,0,Math.PI*2);
+    c.fill();
+  }
+  // 遠景は霞んだ青緑、手前には逆光を受けた幹と葉を重ねる。
+  function grove(depth,count,ground,size,bark,foliage){
+    const c = layer(depth);
+    if(!c) return;
+    const unit = Math.min(W,H);
+    for(let n=0;n<count;n++){
+      const side=n%2 ? 1 : -1;
+      const fraction = (Math.floor(n/2)+.3+rand()*.55)/(count/2);
+      const gap = size > .04 ? .23 : size > .02 ? .12 : .025;
+      const x=W*(.5+side*(gap+fraction*(.52-gap)));
+      const y=H*(ground+.08*rand());
+      const r=unit*size*(.5+rand()*.78);
+      const sway=(rand()-.5)*.12*H;
+      c.save();
+      c.translate(x,y);
+      c.transform(side,0,sway/H,1,0,0);
+      // 根元から梢までの樹皮と、中心の光を受ける細い縁。
+      const g=c.createLinearGradient(-r,0,r,0);
+      g.addColorStop(0,"#e6ce80"); g.addColorStop(.16,bark[0]); g.addColorStop(.65,bark[1]); g.addColorStop(1,bark[0]);
+      c.beginPath(); c.moveTo(-2*r,0);
+      c.bezierCurveTo(-r,-r*.55,-r,-r*2,-r*.87,-H*.32);
+      c.lineTo(-r*.58,-H*1.2); c.lineTo(.72*r,-H*1.2);
+      c.bezierCurveTo(.56*r,-H*.6,r,-r*.85,2*r,0);
+      c.closePath(); c.fillStyle=g; c.fill();
+      c.save(); c.clip();
+      for(let k=0;k<100;k++){
+        c.fillStyle=k%3 ? "#1e271d24" : "#fff5c022";
+        c.fillRect((rand()*2-1)*r,-rand()*H,rand()*r*.08+.3,H*rand()*.24);
+      }
+      c.restore();
+      for(let b=0;b<10;b++){
+        const start=-y+H*(.51*rand()-.06);
+        const dx=(rand()>.5?1:-1)*unit*(.04+rand()*.21);
+        const rise=unit*(.025+rand()*.13);
+        c.strokeStyle=bark[1]; c.lineWidth=Math.max(.6,r*.12);
+        c.beginPath(); c.moveTo(0,start);
+        c.quadraticCurveTo(dx*.36,start-rise*.88,dx,start-rise); c.stroke();
+        for(let m=0;m<5;m++){
+          const u=.35+rand()*.7;
+          const bx=dx*u, by=start-rise*u*(2-u);
+          for(let k=0;k<14;k++){
+            const a=rand()*6.28, radius=rand()*unit*.068;
+            leaf(c,bx+Math.cos(a)*radius,by+Math.sin(a)*radius*.5,
+              unit*(.002+rand()*.011),foliage[Math.floor(rand()*foliage.length)]);
+          }
+        }
+      }
+      c.restore();
+      // 林床の苔と下草
+      for(let k=0;k<330;k++){
+        const u=rand()*2-1;
+        leaf(c,x+u*unit*.19,y+(rand()-.45)*unit*.09+u*u*unit*.025,
+          (.003+rand()*.018)*unit,foliage[Math.floor(rand()*foliage.length)]);
+      }
+    }
+  }
+  // 消失点へ細くなる小径。遠いところほど木漏れ日の粒も小さくする。
+  const floor = layer(1.82);
+  if(!floor) return;
+  const path = floor.createLinearGradient(0,H*.51,0,H);
+  path.addColorStop(0,"#efe1ac"); path.addColorStop(.55,"#afa275"); path.addColorStop(1,"#726542");
+  floor.fillStyle=path;
+  floor.beginPath(); floor.moveTo(.5*W,.51*H);
+  floor.bezierCurveTo(.47*W,.74*H,.55*W,.76*H,.22*W,H);
+  floor.lineTo(.71*W,H);
+  floor.bezierCurveTo(.59*W,.8*H,.56*W,.76*H,.5*W,.51*H);
+  floor.fill();
+  for(let i=0;i<3500;i++){
+    const t=rand(), x=rand()*W, y=(.53+.47*t)*H;
+    const bright=Math.sin(x*.029+y*.09)+Math.sin(y*.2-x*.008)>1;
+    floor.fillStyle=bright ? "#fff2a741" : i%2 ? "#212c2329" : "#f8e59921";
+    floor.beginPath();
+    floor.ellipse(x,y,(.002+.032*t*rand())*W,1+rand()*t*.006*H,-.06,0,Math.PI*2);
+    floor.fill();
+  }
+  grove(9,34,.53,.008,["#c3c19e","#9da68c"],["#abb489","#bdc399","#d0ca97"]);
+  grove(4,18,.59,.016,["#98a17c","#627361"],["#768b60","#8a9e69","#b5ba70","#637b57"]);
+  grove(2.1,10,.69,.029,["#716d48","#384d40"],["#486242","#748640","#375942","#99a751"]);
+  grove(1.32,6,.86,.061,["#494937","#192d29"],["#183b32","#385838","#597338","#243c2c"]);
+  const sun = layer(2.8);
+  if(!sun) return;
+  sun.globalCompositeOperation="lighter";
+  for(let i=0;i<24;i++){
+    const x=W*(.49+rand()*.2), spread=W*(.005+.09*rand());
+    const ray=sun.createLinearGradient(x,0,x,H*.95);
+    ray.addColorStop(0,"#fffacd00"); ray.addColorStop(.38,"#fff5bd17"); ray.addColorStop(1,"#fff5bd00");
+    sun.fillStyle=ray;
+    sun.beginPath(); sun.moveTo(x,0); sun.lineTo(x+spread*.18,0);
+    sun.lineTo(x-W*.34+spread,H); sun.lineTo(x-W*.34,H); sun.fill();
+  }
+  const dust = layer(1.65);
+  if(!dust) return;
+  dust.canvas.animate([{translate:"0 0"},{translate:"1.5% -7%"}],{duration:4000,fill:"forwards"});
+  dust.shadowBlur=8; dust.shadowColor="#ffe280";
+  for(let i=0;i<80;i++){
+    dust.fillStyle="rgba(255,239,163," + (.26+.7*rand()) + ")";
+    dust.beginPath(); dust.arc(rand()*W,rand()*H,.6+rand()*1.8,0,Math.PI*2); dust.fill();
+  }
 })();
 
 /* スクロール出現 */
