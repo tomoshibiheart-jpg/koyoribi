@@ -7,11 +7,13 @@
   "use strict";
 
   var MENU = [
+    { label:"集いの風景", href:"#scenes" },
     { label:"こよりびについて", href:"#about" },
     { label:"メンバー紹介",     href:"#members" },
     { label:"これからの活動",   href:"#activity", children:[
         { label:"NEWS",        href:"#news"   },
         { label:"REPORT",      href:"#report" },
+        { label:"これからの集い", href:"#gathering" },
         { label:"参加者の声",   href:"#voices" }
       ]},
     { label:"マガジン",        href:"magazine.html", page:true },
@@ -49,6 +51,53 @@
       '<span></span><span></span><span></span>' +
     '</button>';
   header.appendChild(right);
+
+  // 下層ページでは親ページ、トップでは読んでいる章を表示する。
+  const trail = document.createElement("nav");
+  trail.className = "trail";
+  trail.setAttribute("aria-label", "パンくずリスト");
+  header.insertBefore(trail, right);
+  function showTrail(label, parent){
+    trail.hidden = !label;
+    if(!label) return;
+    trail.innerHTML = '<a class="home-link" href="' + (onTop ? "#top" : "index.html") + '">ホーム</a>' +
+      (parent ? '<a href="' + parent[0] + '">' + parent[1] + '</a>' : '') +
+      '<span aria-current="page"></span>';
+    trail.lastElementChild.textContent = label;
+  }
+  if(!onTop){
+    const parent = file.startsWith("report-") ? ["reports.html","これまでの活動"] :
+      ["mvv.html","philosophy.html"].includes(file) ? ["index.html#about","こよりびについて"] : null;
+    showTrail(file === "magazine.html" ? "マガジン" : document.querySelector("h1").textContent, parent);
+  }else{
+    const about = ["#about","こよりびについて"];
+    const activities = ["#activity","活動"];
+    const chapters = [
+      ["scenes","集いの風景"], ["about",about[1]], ["reality","向き合う現実",about],
+      ["mvv","私たちのMVV",about], ["steps","目指す姿",about], ["values","価値観",about],
+      ["feel","こんな想い",about], ["members","メンバー紹介"], ["news","NEWS",activities],
+      ["report","REPORT",activities], ["gathering","これからの集い",activities],
+      ["voices","参加者の声",activities], ["magazine","マガジン"], ["perks","会員とは"],
+      ["member","会員になる",["#perks","会員とは"]], ["faq","よくあるご質問"], ["contact","お問い合わせ"]
+    ].map(([id,label,parent])=>({el:document.getElementById(id),label,parent})).reverse();
+    let previous = null, pending = false;
+    function updateTrail(){
+      pending = false;
+      const current = chapters.find(c=>c.el.getBoundingClientRect().top <= Math.max(135,innerHeight*.28));
+      if(current !== previous){
+        previous = current;
+        showTrail(current?.label, current?.parent);
+      }
+    }
+    function schedule(){
+      if(!pending) requestAnimationFrame(updateTrail);
+      pending = true;
+    }
+    addEventListener("scroll", schedule, {passive:true});
+    addEventListener("resize", schedule);
+    addEventListener("load", schedule);
+    updateTrail();
+  }
 
   /* 目次本体 */
   var items = MENU.map(function(m){
@@ -89,7 +138,12 @@
 
   function setOpen(v){
     open = v;
-    if(v){ scrim.hidden = false; drawer.hidden = false; }
+    drawer.inert = !v;
+    if(v){
+      scrim.hidden = drawer.hidden = false;
+      drawer.scrollTop = 0;
+      drawer.getBoundingClientRect(); // アニメーション開始位置を確定
+    }else btn.focus({preventScroll:true});
     requestAnimationFrame(function(){
       document.body.classList.toggle("dw-open", v);
       btn.setAttribute("aria-expanded", v ? "true" : "false");
@@ -98,7 +152,7 @@
     if(!v){
       setTimeout(function(){
         if(!open){ scrim.hidden = true; drawer.hidden = true; }
-      }, 420);
+      }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 460);
     }
   }
 
@@ -108,6 +162,13 @@
     if(e.target.closest("a")) setOpen(false);
   });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && open) setOpen(false);
+    if(!open) return;
+    if(e.key === "Escape") setOpen(false);
+    if(e.key === "Tab"){
+      const links = [btn, ...drawer.querySelectorAll("a")];
+      const index = links.indexOf(document.activeElement);
+      e.preventDefault();
+      links[(index + (e.shiftKey ? -1 : 1) + links.length) % links.length].focus();
+    }
   });
 })();
